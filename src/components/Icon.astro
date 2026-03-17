@@ -1,0 +1,28 @@
+---
+// src/components/Icon.astro
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+// Forma moderna (Vite) de importar todos los SVGs de la carpeta como texto plano
+const icons = import.meta.glob('../../assets/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+});
+
+const iconPath = `../../assets/icons/${name}.svg`;
+const svgContent = icons[iconPath] as string;
+---
+
+{
+  svgContent ? (
+    // Envolvemos el SVG en un span para poder pasarle tus clases de Tailwind
+    <span class={`inline-flex items-center justify-center ${className || ''}`} set:html={svgContent} />
+  ) : (
+    <span class="text-red-500 text-xs">[Falta: {name}.svg]</span>
+  )
+}

@@ -1,0 +1,172 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const targetLang = lang === 'es' ? 'en' : 'es';
+const targetUrl = targetLang === 'es' ? '/' : `/${targetLang}/`;
+---
+
+<header class="sticky top-0 z-50 bg-white/50 dark:bg-black/20 backdrop-blur-md border-b border-gray-200/50 dark:border-gray-800/50 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            
+            <div class="flex items-center shrink-0">
+                <div id="name-container" class="name-tracking flex items-center">
+                    <a 
+                        href="/" 
+                        data-text="Imlauer Pablo" 
+                        class="spotlight-text text-3xl font-extrabold tracking-tighter bg-linear-to-r from-gray-900 dark:from-white to-morado bg-clip-text text-transparent transition-opacity duration-300 px-4"
+                    >
+                        Imlauer Pablo
+                    </a>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex space-x-6 lg:space-x-8">
+                <a href="#proyectos" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-morado dark:hover:text-morado transition-colors">
+                    {t('nav.proyectos')}
+                </a>
+                <a href="#experiencia" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-morado dark:hover:text-morado transition-colors">
+                    {t('nav.experiencia')}
+                </a>
+                <a href="#sobre-mi" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-morado dark:hover:text-morado transition-colors">
+                    {t('nav.sobre-mi')}
+                </a>
+                <a href="#contacto" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-morado dark:hover:text-morado transition-colors">
+                    {t('nav.contacto')}
+                </a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                
+                <button 
+                    id="theme-toggle" 
+                    aria-label="Alternar modo oscuro" 
+                    class="p-2 rounded-full border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-morado hover:text-white dark:hover:bg-morado dark:hover:text-white transition-colors focus:outline-none"
+                >
+                    <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <a 
+                    href={targetUrl}
+                    aria-label="Cambiar idioma" 
+                    class="relative rounded-full p-0.5 border-2 border-transparent hover:border-morado transition-colors focus:outline-none"
+                >
+                    <div class="w-9 h-9 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-200 flex items-center justify-center text-xs font-bold shadow-inner transition-colors uppercase">
+                        {targetLang}
+                    </div>
+                </a>
+            </div>
+            
+        </div>
+    </div>
+</header>
+
+<style>
+    .name-tracking {
+       
+        overflow: visible;
+        --mouse-x: -1000px;
+        --mouse-y: -1000px;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .spotlight-text {
+        position: relative;
+        white-space: nowrap;
+        z-index: 1;
+        
+    }
+
+    .spotlight-text::after {
+        content: attr(data-text);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        
+        
+        -webkit-text-fill-color: white;
+        color: white;
+        z-index: 2;
+        
+        /* Evita que el brillo bloquee el clic en el enlace */
+        pointer-events: none; 
+
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+        
+
+        -webkit-mask-image: radial-gradient(
+            circle 50px at var(--mouse-x) var(--mouse-y),
+            black 0%,
+            transparent 100%
+        );
+        mask-image: radial-gradient(
+            circle 50px at var(--mouse-x) var(--mouse-y),
+            black 0%,
+            transparent 100%
+        );
+        
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        /* Mejora el rendimiento del renderizado al mover el mouse */
+        will-change: mask-image; 
+    }
+
+    .name-tracking:hover .spotlight-text::after,
+    .name-tracking:active .spotlight-text::after {
+        padding-inline: calc(var(--spacing) * 4);
+        opacity: 1;
+    }
+</style>
+
+<script>
+    // 1. Lógica del Modo Oscuro
+    const themeToggle = document.getElementById("theme-toggle");
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            document.documentElement.classList.toggle("dark");
+            const isDark = document.documentElement.classList.contains("dark");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+        });
+    }
+
+    // 2. Lógica del rastreo del ratón y táctil para el efecto Spotlight
+    const container = document.getElementById("name-container");
+
+    if (container) {
+        const handleMove = (e:any) => {
+            const rect = container.getBoundingClientRect();
+            
+            // Determina si es un evento táctil o de ratón
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            container.style.setProperty("--mouse-x", `${x}px`);
+            container.style.setProperty("--mouse-y", `${y}px`);
+        };
+
+        // Escucha ambos eventos
+        container.addEventListener("mousemove", handleMove);
+        container.addEventListener("touchmove", handleMove);
+        
+        // Opcional: reiniciar la posición al salir
+        container.addEventListener("mouseleave", () => {
+             container.style.setProperty("--mouse-x", `-1000px`);
+             container.style.setProperty("--mouse-y", `-1000px`);
+        });
+    }
+</script>

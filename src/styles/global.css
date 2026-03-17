@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Configuración de modo oscuro */
+@custom-variant dark (&:is(.dark *));
+
+/* Paleta de colores personalizados */
+@theme {
+  --color-morado: #6c2bbf;
+  --color-morado-neon: #9c5cf2;
+  
+  --animate-fondo-fluido: fluido 12s ease infinite;
+  
+  /* Definimos el movimiento fluido */
+  @keyframes fluido {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+}
+
