@@ -8,7 +8,7 @@ const targetLang = lang === 'es' ? 'en' : 'es';
 const targetUrl = targetLang === 'es' ? '/' : `/${targetLang}/`;
 ---
 
-<header class="sticky top-0 z-50 bg-white/50 dark:bg-black/20 backdrop-blur-md border-b border-gray-200/50 dark:border-gray-800/50 transition-colors duration-300">
+<header class="fixed w-full top-0 z-50 bg-white/50 dark:bg-black/20 backdrop-blur-md border-b border-gray-200/50 dark:border-gray-800/50 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
             
@@ -25,14 +25,14 @@ const targetUrl = targetLang === 'es' ? '/' : `/${targetLang}/`;
             </div>
 
             <nav class="hidden md:flex space-x-6 lg:space-x-8">
+                <a href="#sobre-mi" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-morado dark:hover:text-morado transition-colors">
+                    {t('nav.sobre-mi')}
+                </a>
                 <a href="#proyectos" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-morado dark:hover:text-morado transition-colors">
                     {t('nav.proyectos')}
                 </a>
                 <a href="#experiencia" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-morado dark:hover:text-morado transition-colors">
                     {t('nav.experiencia')}
-                </a>
-                <a href="#sobre-mi" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-morado dark:hover:text-morado transition-colors">
-                    {t('nav.sobre-mi')}
                 </a>
                 <a href="#contacto" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-morado dark:hover:text-morado transition-colors">
                     {t('nav.contacto')}

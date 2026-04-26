@@ -1,17 +1,68 @@
 ---
-
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
-import TechCarousel from "./TechCarousel.astro";
+import AstroIcon from "./icons/AstroIcon.astro";
+import JavaScriptIcon from "./icons/JavaScriptIcon.astro";
+import TypeScriptIcon from "./icons/TypeScriptIcon.astro";
+import NodeIcon from "./icons/NodeIcon.astro";
+import JavaIcon from "./icons/JavaIcon.astro";
+import KotlinIcon from "./icons/KotlinIcon.astro";
+import ReactIcon from "./icons/ReactIcon.astro";
+import TailwindIcon from "./icons/TailwindIcon.astro";
+import PostgresqlIcon from "./icons/PostgresqlIcon.astro";
+import MysqlIcon from "./icons/MysqlIcon.astro";
+import MariadbIcon from "./icons/MariadbIcon.astro";
+import SqlLiteIcon from "./icons/SqlLiteIcon.astro";
+import MongodbIcon from "./icons/MongodbIcon.astro";
+import PythonIcon from "./icons/PythonIcon.astro";
+import DockerIcon from "./icons/DockerIcon.astro";
+import GitIcon from "./icons/GitIcon.astro";
+
+// Importamos el cubo 3D aquí adentro
+import HeroVisual3D from "./HeroVisual3D.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const techStack = [
+    {
+        category: "Frontend",
+        technologies: [
+            { name: "React", icon: ReactIcon },
+            { name: "Astro", icon: AstroIcon },
+            { name: "JavaScript", icon: JavaScriptIcon },
+            { name: "TypeScript", icon: TypeScriptIcon },
+            { name: "Tailwind", icon: TailwindIcon },
+        ],
+    },
+    {
+        category: "Database",
+        technologies: [
+            { name: "PostgreSQL", icon: PostgresqlIcon },
+            { name: "MySQL", icon: MysqlIcon },
+            { name: "MariaDB", icon: MariadbIcon },
+            { name: "MongoDB", icon: MongodbIcon },
+            { name: "SQLite", icon: SqlLiteIcon },
+        ],
+    },
+    {
+        category: "Backend & Systems",
+        technologies: [
+            { name: "Node.js", icon: NodeIcon },
+            { name: "Java", icon: JavaIcon },
+            { name: "Kotlin", icon: KotlinIcon },
+            { name: "Python", icon: PythonIcon },
+            { name: "Docker", icon: DockerIcon },
+            { name: "Git", icon: GitIcon },
+        ],
+    },
+];
 ---
 
-<main
-    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 relative flex flex-col min-h-[calc(100vh-5rem)] justify-center"
+<section
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 md:pt-8 md:pb-24"
 >
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center pt-12 pb-16">
-        <div class="lg:col-span-7 flex flex-col items-start text-left">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col items-start">
             <div
                 class="inline-flex items-center px-4 py-1.5 mb-8 text-sm font-medium rounded-full bg-morado/10 text-green-600 dark:bg-morado-neon/10 border border-morado/20 backdrop-blur-sm"
             >
@@ -22,78 +73,91 @@ const t = useTranslations(lang);
             </div>
 
             <h1
-                class="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6 leading-tight"
+                id="sobre-mi"
+                class="scroll-mt-14 text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6 leading-tight"
             >
                 {t("hero.title.prefix")}
                 <br class="hidden lg:block" />
                 <span
-                    class="bg-linear-to-r from-morado to-morado-neon bg-clip-text text-transparent"
+                    class="bg-gradient-to-r from-morado to-morado-neon bg-clip-text text-transparent"
                 >
                     {t("hero.title.highlight")}
                 </span>
             </h1>
 
-            <p
-                class="max-w-2xl text-lg text-gray-600 dark:text-gray-400 mb-10 leading-relaxed"
-            >
-                {t("hero.description")}
-            </p>
+            <div class="max-w-2xl mb-10 mt-4">
+                <h2
+                    class="text-3xl font-bold text-gray-900 dark:text-white mb-4"
+                >
+                    {t("hero.whoami")}
+                </h2>
+                <p
+                    class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                    {t("hero.description")}
+                </p>
+            </div>
 
             <div class="flex flex-wrap gap-4">
                 <a
                     href="#proyectos"
-                    class="px-8 py-3 text-base font-bold text-white transition-all duration-300 rounded-xl bg-morado hover:bg-morado-neon hover:shadow-[0_0_20px_var(--color-morado-neon)] hover:-translate-y-1"
+                    class="px-8 py-3 text-base font-bold text-white rounded-xl bg-morado hover:bg-morado-neon hover:shadow-[0_0_20px_var(--color-morado-neon)] transition-all hover:-translate-y-1"
                 >
                     {t("hero.download-cv")}
                 </a>
                 <a
                     href="https://github.com/tu-usuario"
                     target="_blank"
-                    class="px-8 py-3 text-base font-bold transition-all duration-300 border border-gray-300 dark:border-gray-700 rounded-xl text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 hover:-translate-y-1"
+                    class="px-8 py-3 text-base font-bold transition-all border border-gray-300 dark:border-gray-700 rounded-xl text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 hover:-translate-y-1"
                 >
                     GitHub
                 </a>
-                <a
-                    href="https://linkedin.com/in/tu-usuario"
-                    target="_blank"
-                    class="px-8 py-3 text-base font-bold transition-all duration-300 border border-gray-300 dark:border-gray-700 rounded-xl text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 hover:-translate-y-1"
-                >
-                    LinkedIn
-                </a>
             </div>
         </div>
 
-        <div
-            class="lg:col-span-5 w-full mt-12 lg:mt-0 flex items-center justify-center relative"
-        >
+        <div class="lg:col-span-6 w-full relative">
             <div
-                class="absolute inset-0 bg-linear-to-tr from-morado/20 to-transparent blur-3xl rounded-full z-0 opacity-50 transform scale-90"
+                class="absolute inset-0 bg-gradient-to-tr from-morado/20 to-transparent blur-3xl rounded-full z-0 opacity-50 transform scale-90"
             >
             </div>
-
-            <img
-                src="/Retrato profesional con corbata azul (1).png"
-                alt="Retrato Profesional de Pablo Imlauer"
-                class="relative z-10 w-[85%] max-w-100 h-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 ease-out"
-            />
+            <div class="relative z-10">
+                <HeroVisual3D />
+            </div>
         </div>
     </div>
-</main>
 
-<TechCarousel />
+    <div class="mt-20 w-full">
+        <h2
+            class="text-3xl font-extrabold bg-gradient-to-r from-morado to-morado-neon bg-clip-text text-transparent mb-10 tracking-tight text-center"
+        >
+            {t("hero.tech-stack")}
+        </h2>
 
-<style>
-    @keyframes scroll {
-        from {
-            transform: translateX(0);
-        }
-        to {
-            transform: translateX(calc(-100% - 3rem));
-        }
-    }
-
-    .scroller {
-        --gap: 3rem;
-        animation: scroll 35s linear infinite;
-    }
-</style>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+            {
+                techStack.map((group) => (
+                    <div class="bg-white/80 dark:bg-gray-900/60 backdrop-blur-md border border-gray-200/80 dark:border-gray-800/80 rounded-2xl p-6 shadow-lg flex flex-col items-center hover:border-morado/30 transition-all group h-full">
+                        <h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-6 uppercase tracking-wider group-hover:text-morado transition-colors text-center">
+                            {group.category}
+                        </h3>
+                        <div class="flex flex-wrap justify-center gap-5">
+                            {group.technologies.map((tech) => (
+                                <div
+                                    class="flex flex-col items-center gap-2 w-[60px]"
+                                    title={tech.name}
+                                >
+                                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gray-200 dark:bg-[#111827] border border-gray-300 dark:border-gray-800 p-2.5 shadow-sm transition-all hover:scale-110 hover:border-morado/50 hover:shadow-[0_0_15px_var(--color-morado-neon)] cursor-pointer">
+                                        <tech.icon class="w-full h-full text-gray-800 dark:text-gray-300 drop-shadow-sm" />
+                                    </div>
+                                    <span class="text-[11px] font-semibold text-gray-700 dark:text-gray-300 text-center leading-tight">
+                                        {tech.name}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
