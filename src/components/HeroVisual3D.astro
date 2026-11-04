@@ -1,17 +1,845 @@
 ---
-
+// Escena 3D interactiva propia en Three.js: Cubo de Rubik 3x3x3 Mecánico Aeroespacial
+// Soporta rotación orbital libre, giros reales de capas de 90°, mezcla y resolución algorítmica paso a paso.
 ---
 
 <div
-    class="w-full h-[400px] lg:h-[500px] relative overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing"
+    id="hero-3d-wrapper"
+    class="relative w-full h-[400px] sm:h-[460px] lg:h-full min-h-[430px] flex flex-col justify-between select-none overflow-hidden bg-[var(--bg-panel)]/45 dark:bg-[var(--bg-surface)]/70"
 >
+    <!-- Cruces de registro en las 4 esquinas -->
+    <span class="reg-cross top-3 left-3"></span>
+    <span class="reg-cross top-3 right-3"></span>
+    <span class="reg-cross bottom-3 left-3"></span>
+    <span class="reg-cross bottom-3 right-3"></span>
 
-<script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.88/build/spline-viewer.js"></script>
-<spline-viewer class="absolute top-0 left-0 w-full h-[calc(100%+80px)]" url="https://prod.spline.design/EUTfq83onnwxG-kh/scene.splinecode"></spline-viewer>
+    <!-- Luz ambiental radial sutil -->
+    <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,68,255,0.10),transparent_68%)] dark:bg-[radial-gradient(circle_at_50%_50%,rgba(0,229,255,0.12),transparent_68%)]"
+    >
+    </div>
 
-<style>
-    spline-viewer {
-        outline: none;
+    <!-- HUD Superior: Identificador y estado algorítmico -->
+    <div
+        class="relative z-10 flex items-center justify-between gap-2 px-6 pt-5 pointer-events-none"
+    >
+        <div class="flex items-center gap-2">
+            <span
+                id="rubik-led"
+                class="w-2 h-2 bg-[var(--accent-cobalt)] dark:bg-[var(--accent-cyan)] transition-colors"
+            ></span>
+            <span
+                class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-secondary)]"
+            >
+                CUBO // RUBIK-3×3
+            </span>
+        </div>
+        <div
+            id="hud-rubik-status"
+            class="font-mono text-[11px] tabular-nums tracking-wider uppercase text-[var(--fg-muted)]"
+        >
+            ESTADO: RESUELTO // MOVS: 00
+        </div>
+    </div>
+
+    <!-- Lienzo WebGL Three.js -->
+    <div
+        id="hero-3d-canvas-host"
+        class="absolute inset-0 z-[5] cursor-grab active:cursor-grabbing touch-none"
+        aria-label="Cubo de Rubik 3D interactivo: arrastra para rotar o haz clic para girar una cara"
+    >
+    </div>
+
+    <!-- Retícula circular técnica de fondo -->
+    <div
+        class="pointer-events-none absolute inset-0 flex items-center justify-center z-[1] opacity-30 dark:opacity-20"
+        aria-hidden="true"
+    >
+        <div
+            class="w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] border border-dashed border-[var(--border-strong)] rounded-full"
+        >
+        </div>
+    </div>
+
+    <!-- HUD Inferior: Controles de mezcla y resolución -->
+    <div
+        class="relative z-10 flex flex-wrap items-center justify-between px-6 pb-5 gap-2 pointer-events-none"
+    >
+        <span
+            class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-[var(--fg-muted)]"
+        >
+            [ ARRASTRAR: ÓRBITA · CLIC: GIRO ]
+        </span>
+
+        <div class="flex items-center gap-1.5 pointer-events-auto">
+            <button
+                id="btn-rubik-scramble"
+                type="button"
+                class="px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--fg-primary)] hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] dark:hover:border-[var(--accent-cyan)] dark:hover:text-[var(--accent-cyan)] transition-colors cursor-pointer"
+            >
+                MEZCLAR
+            </button>
+            <button
+                id="btn-rubik-solve"
+                type="button"
+                class="px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider border border-[var(--border-strong)] dark:border-[var(--accent-cyan)] bg-[var(--accent-cobalt)] text-white hover:bg-[var(--accent-cobalt-hover)] transition-colors cursor-pointer"
+            >
+                RESOLVER ⚡
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    import {
+        ACESFilmicToneMapping,
+        AmbientLight,
+        BufferAttribute,
+        BufferGeometry,
+        Clock,
+        DirectionalLight,
+        EdgesGeometry,
+        Float32BufferAttribute,
+        Group,
+        LineBasicMaterial,
+        LineSegments,
+        Matrix4,
+        Mesh,
+        MeshStandardMaterial,
+        PerspectiveCamera,
+        PointLight,
+        Points,
+        PointsMaterial,
+        Scene,
+        WebGLRenderer,
+    } from "three";
+    import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+
+    type Axis = "x" | "y" | "z";
+    interface CubeMove {
+        axis: Axis;
+        layer: -1 | 0 | 1;
+        dir: 1 | -1;
+        duration?: number;
+        record?: boolean;
     }
-</style>
 
+    const host = document.getElementById("hero-3d-canvas-host");
+    const statusHud = document.getElementById("hud-rubik-status");
+    const statusLed = document.getElementById("rubik-led");
+    const scrambleBtn = document.getElementById("btn-rubik-scramble");
+    const solveBtn = document.getElementById("btn-rubik-solve");
+
+    if (host) {
+        const scene = new Scene();
+        const camera = new PerspectiveCamera(38, 1, 0.1, 100);
+        camera.position.set(0, 0, 7.6);
+
+        const renderer = new WebGLRenderer({
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance",
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
+        host.appendChild(renderer.domElement);
+
+        // Jerarquía: masterRig (inclinación cursor + dial) -> orbitGroup (rotación libre 3D) -> cubeRoot (27 cubies + pivot)
+        const masterRig = new Group();
+        const orbitGroup = new Group();
+        const cubeRoot = new Group();
+        const pivotGroup = new Group();
+
+        // Ángulo isométrico inicial que muestra claramente 3 caras del cubo
+        orbitGroup.rotation.x = 0.44;
+        orbitGroup.rotation.y = -0.64;
+
+        cubeRoot.add(pivotGroup);
+        orbitGroup.add(cubeRoot);
+        masterRig.add(orbitGroup);
+        scene.add(masterRig);
+
+        // =====================================================================
+        // CONSTRUCCIÓN MECÁNICA DEL CUBO DE RUBIK 3×3×3 (27 PIEZAS BISELADAS)
+        // =====================================================================
+        const SPACING = 0.74;
+        const CUBIE_SIZE = 0.705;
+        const STICKER_SIZE = 0.565;
+        const STICKER_DEPTH = 0.036;
+        const STICKER_OFFSET = CUBIE_SIZE / 2 - STICKER_DEPTH * 0.25;
+
+        const chassisGeo = new RoundedBoxGeometry(
+            CUBIE_SIZE,
+            CUBIE_SIZE,
+            CUBIE_SIZE,
+            3,
+            0.068
+        );
+        const stickerGeoZ = new RoundedBoxGeometry(
+            STICKER_SIZE,
+            STICKER_SIZE,
+            STICKER_DEPTH,
+            2,
+            0.045
+        );
+        const stickerGeoX = new RoundedBoxGeometry(
+            STICKER_DEPTH,
+            STICKER_SIZE,
+            STICKER_SIZE,
+            2,
+            0.045
+        );
+        const stickerGeoY = new RoundedBoxGeometry(
+            STICKER_SIZE,
+            STICKER_DEPTH,
+            STICKER_SIZE,
+            2,
+            0.045
+        );
+
+        const stickerFrameGeoZ = new EdgesGeometry(stickerGeoZ);
+
+        // Material del chasis mecánico interno
+        const chassisMat = new MeshStandardMaterial({
+            color: 0x0c1322,
+            metalness: 0.7,
+            roughness: 0.28,
+        });
+
+        // Paleta Aeroespacial de 6 caras distinguibles al instante
+        const faceMaterials = {
+            // +Z (Frente): Azul Cobalto Eléctrico
+            frontCobalt: new MeshStandardMaterial({
+                color: 0x0052ff,
+                emissive: 0x001a66,
+                emissiveIntensity: 0.35,
+                metalness: 0.35,
+                roughness: 0.18,
+            }),
+            // -Z (Dorso): Cian Criogénico
+            backCyan: new MeshStandardMaterial({
+                color: 0x00e5ff,
+                emissive: 0x004455,
+                emissiveIntensity: 0.35,
+                metalness: 0.25,
+                roughness: 0.16,
+            }),
+            // +Y (Superior): Blanco Cerámico Platino
+            topWhite: new MeshStandardMaterial({
+                color: 0xf8fafc,
+                metalness: 0.15,
+                roughness: 0.16,
+            }),
+            // -Y (Inferior): Carbono Obsidiana con borde grabado en Cian
+            bottomObsidian: new MeshStandardMaterial({
+                color: 0x090e1a,
+                metalness: 0.8,
+                roughness: 0.22,
+            }),
+            // +X (Derecha): Plata Acero Cepillado
+            rightSilver: new MeshStandardMaterial({
+                color: 0x7c93b0,
+                metalness: 0.82,
+                roughness: 0.2,
+            }),
+            // -X (Izquierda): Ámbar Instrumentación Aeroespacial
+            leftAmber: new MeshStandardMaterial({
+                color: 0xffaa00,
+                emissive: 0x4d2600,
+                emissiveIntensity: 0.22,
+                metalness: 0.35,
+                roughness: 0.2,
+            }),
+        };
+
+        const obsidianEdgeMat = new LineBasicMaterial({
+            color: 0x00e5ff,
+            transparent: true,
+            opacity: 0.75,
+        });
+
+        const cubies: Group[] = [];
+
+        for (let x = -1; x <= 1; x++) {
+            for (let y = -1; y <= 1; y++) {
+                for (let z = -1; z <= 1; z++) {
+                    const cubie = new Group();
+                    cubie.position.set(x * SPACING, y * SPACING, z * SPACING);
+                    cubie.userData.grid = { x, y, z };
+
+                    const body = new Mesh(chassisGeo, chassisMat);
+                    cubie.add(body);
+
+                    if (z === 1) {
+                        const tile = new Mesh(
+                            stickerGeoZ,
+                            faceMaterials.frontCobalt
+                        );
+                        tile.position.z = STICKER_OFFSET;
+                        cubie.add(tile);
+                    }
+                    if (z === -1) {
+                        const tile = new Mesh(
+                            stickerGeoZ,
+                            faceMaterials.backCyan
+                        );
+                        tile.position.z = -STICKER_OFFSET;
+                        cubie.add(tile);
+                    }
+                    if (y === 1) {
+                        const tile = new Mesh(
+                            stickerGeoY,
+                            faceMaterials.topWhite
+                        );
+                        tile.position.y = STICKER_OFFSET;
+                        cubie.add(tile);
+                    }
+                    if (y === -1) {
+                        const tile = new Mesh(
+                            stickerGeoY,
+                            faceMaterials.bottomObsidian
+                        );
+                        tile.position.y = -STICKER_OFFSET;
+                        // Marco grabado láser para distinguir la cara obsidiana
+                        const laserFrame = new LineSegments(
+                            stickerFrameGeoZ,
+                            obsidianEdgeMat
+                        );
+                        laserFrame.rotation.x = Math.PI / 2;
+                        laserFrame.position.y = -STICKER_OFFSET - 0.002;
+                        cubie.add(tile);
+                        cubie.add(laserFrame);
+                    }
+                    if (x === 1) {
+                        const tile = new Mesh(
+                            stickerGeoX,
+                            faceMaterials.rightSilver
+                        );
+                        tile.position.x = STICKER_OFFSET;
+                        cubie.add(tile);
+                    }
+                    if (x === -1) {
+                        const tile = new Mesh(
+                            stickerGeoX,
+                            faceMaterials.leftAmber
+                        );
+                        tile.position.x = -STICKER_OFFSET;
+                        cubie.add(tile);
+                    }
+
+                    cubeRoot.add(cubie);
+                    cubies.push(cubie);
+                }
+            }
+        }
+
+        // Dial Aeroespacial de 72 marcas radiales que enmarca el cubo en 3D
+        const tickPositions: number[] = [];
+        const totalTicks = 72;
+        const innerRadius = 2.48;
+        for (let i = 0; i < totalTicks; i++) {
+            const theta = (i / totalTicks) * Math.PI * 2;
+            const isMajor = i % 6 === 0;
+            const outerRadius = isMajor ? 2.66 : 2.56;
+            tickPositions.push(
+                Math.cos(theta) * innerRadius,
+                Math.sin(theta) * innerRadius,
+                0,
+                Math.cos(theta) * outerRadius,
+                Math.sin(theta) * outerRadius,
+                0
+            );
+        }
+        const ticksGeo = new BufferGeometry();
+        ticksGeo.setAttribute(
+            "position",
+            new Float32BufferAttribute(tickPositions, 3)
+        );
+        const ticksMat = new LineBasicMaterial({
+            transparent: true,
+            opacity: 0.38,
+        });
+        const compassDial = new LineSegments(ticksGeo, ticksMat);
+        compassDial.rotation.x = 0.18;
+        compassDial.rotation.y = -0.14;
+        masterRig.add(compassDial);
+
+        // Puntos discretos de telemetría espacial
+        const particleCount = 42;
+        const pPositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+            const r = 2.75 + Math.random() * 1.25;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            pPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+            pPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+            pPositions[i * 3 + 2] = r * Math.cos(phi);
+        }
+        const particlesGeo = new BufferGeometry();
+        particlesGeo.setAttribute(
+            "position",
+            new BufferAttribute(pPositions, 3)
+        );
+        const particlesMat = new PointsMaterial({
+            size: 0.036,
+            transparent: true,
+            opacity: 0.5,
+        });
+        const telemetryPoints = new Points(particlesGeo, particlesMat);
+        masterRig.add(telemetryPoints);
+
+        // =====================================================================
+        // ILUMINACIÓN Y ADAPTACIÓN CLARO / OSCURO
+        // =====================================================================
+        const ambientLight = new AmbientLight(0xffffff, 1.5);
+        scene.add(ambientLight);
+
+        const keyLight = new DirectionalLight(0xffffff, 3.2);
+        keyLight.position.set(5, 7, 6);
+        scene.add(keyLight);
+
+        const cobaltFill = new DirectionalLight(0x1a66ff, 2.5);
+        cobaltFill.position.set(-5, 3, 4);
+        scene.add(cobaltFill);
+
+        const cyanRim = new PointLight(0x00e5ff, 6.5, 16);
+        cyanRim.position.set(-3, -4, 4);
+        scene.add(cyanRim);
+
+        const applySceneTheme = (isDark: boolean) => {
+            if (isDark) {
+                chassisMat.color.setHex(0x0b1220);
+                chassisMat.metalness = 0.72;
+                chassisMat.roughness = 0.25;
+
+                obsidianEdgeMat.color.setHex(0x00e5ff);
+                ticksMat.color.setHex(0x38bdf8);
+                ticksMat.opacity = 0.36;
+                particlesMat.color.setHex(0x00e5ff);
+
+                ambientLight.intensity = 1.45;
+                keyLight.intensity = 3.2;
+                cobaltFill.intensity = 2.8;
+                cyanRim.color.setHex(0x00e5ff);
+                cyanRim.intensity = 7.5;
+            } else {
+                // Chasis carbono maquinado sobre fondo claro titanio: máximo contraste brutalista
+                chassisMat.color.setHex(0x111827);
+                chassisMat.metalness = 0.52;
+                chassisMat.roughness = 0.3;
+
+                obsidianEdgeMat.color.setHex(0x00d4ff);
+                ticksMat.color.setHex(0x0f172a);
+                ticksMat.opacity = 0.32;
+                particlesMat.color.setHex(0x0044ff);
+
+                ambientLight.intensity = 2.3;
+                keyLight.intensity = 3.6;
+                cobaltFill.intensity = 2.2;
+                cyanRim.color.setHex(0x0066ff);
+                cyanRim.intensity = 5.0;
+            }
+            chassisMat.needsUpdate = true;
+        };
+
+        applySceneTheme(document.documentElement.classList.contains("dark"));
+
+        window.addEventListener("theme-change", (e: Event) => {
+            const custom = e as CustomEvent<{ isDark: boolean }>;
+            applySceneTheme(custom.detail.isDark);
+        });
+
+        const htmlObserver = new MutationObserver(() => {
+            applySceneTheme(
+                document.documentElement.classList.contains("dark")
+            );
+        });
+        htmlObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["class"],
+        });
+
+        // =====================================================================
+        // MOTOR ALGORÍTMICO DE GIROS, MEZCLA Y RESOLUCIÓN (CERO DERIVA)
+        // =====================================================================
+        const moveHistory: Array<{
+            axis: Axis;
+            layer: -1 | 0 | 1;
+            dir: 1 | -1;
+        }> = [];
+        const moveQueue: CubeMove[] = [];
+
+        let activeTurn: {
+            move: CubeMove;
+            cubies: Group[];
+            elapsed: number;
+            duration: number;
+        } | null = null;
+
+        let isSolving = false;
+        let autoPhase: "scramble" | "solve" = "scramble";
+        let autoStepsLeft = 4;
+        let autoCooldown = 1.1;
+        const snapMat = new Matrix4();
+
+        const recordInHistory = (move: {
+            axis: Axis;
+            layer: -1 | 0 | 1;
+            dir: 1 | -1;
+        }) => {
+            const n = moveHistory.length;
+            const top = n > 0 ? moveHistory[n - 1] : null;
+
+            if (top && top.axis === move.axis && top.layer === move.layer) {
+                // Dos giros opuestos seguidos se cancelan
+                if (top.dir === -move.dir) {
+                    moveHistory.pop();
+                    return;
+                }
+                // Tres giros iguales equivalen a uno en sentido contrario (270° -> -90°)
+                const second = n > 1 ? moveHistory[n - 2] : null;
+                if (
+                    second &&
+                    second.axis === move.axis &&
+                    second.layer === move.layer &&
+                    second.dir === move.dir
+                ) {
+                    moveHistory.pop();
+                    moveHistory.pop();
+                    moveHistory.push({
+                        axis: move.axis,
+                        layer: move.layer,
+                        dir: (move.dir === 1 ? -1 : 1) as 1 | -1,
+                    });
+                    return;
+                }
+            }
+            moveHistory.push({
+                axis: move.axis,
+                layer: move.layer,
+                dir: move.dir,
+            });
+        };
+
+        const updateHudStatus = () => {
+            if (!statusHud) return;
+            const count = String(moveHistory.length).padStart(2, "0");
+            if (isSolving) {
+                statusHud.textContent = `RESOLVIENDO // RESTAN: ${count}`;
+                statusLed?.classList.add("animate-ping");
+            } else if (moveHistory.length === 0) {
+                statusHud.textContent = `ESTADO: RESUELTO // MOVS: 00`;
+                statusLed?.classList.remove("animate-ping");
+            } else {
+                statusHud.textContent = `ACTIVO // MOVS: ${count}`;
+                statusLed?.classList.remove("animate-ping");
+            }
+        };
+
+        const pickRandomMove = (): CubeMove => {
+            const axes: Axis[] = ["x", "y", "z"];
+            const layers: Array<-1 | 0 | 1> = [-1, 0, 1];
+            const dirs: Array<1 | -1> = [1, -1];
+
+            const last =
+                moveQueue.length > 0
+                    ? moveQueue[moveQueue.length - 1]
+                    : moveHistory[moveHistory.length - 1];
+
+            for (let attempt = 0; attempt < 12; attempt++) {
+                const axis = axes[Math.floor(Math.random() * axes.length)];
+                const layer = layers[Math.floor(Math.random() * layers.length)];
+                const dir = dirs[Math.floor(Math.random() * dirs.length)];
+                // Evita deshacer inmediatamente el giro anterior durante mezclas
+                if (
+                    last &&
+                    last.axis === axis &&
+                    last.layer === layer &&
+                    last.dir === -dir
+                ) {
+                    continue;
+                }
+                return { axis, layer, dir, record: true };
+            }
+            return { axis: "y", layer: 1, dir: 1, record: true };
+        };
+
+        const startTurn = (move: CubeMove) => {
+            pivotGroup.rotation.set(0, 0, 0);
+            pivotGroup.position.set(0, 0, 0);
+            pivotGroup.updateMatrixWorld(true);
+
+            const sliceCubies = cubies.filter(
+                (c) => c.userData.grid[move.axis] === move.layer
+            );
+            sliceCubies.forEach((c) => pivotGroup.attach(c));
+
+            activeTurn = {
+                move,
+                cubies: sliceCubies,
+                elapsed: 0,
+                duration: move.duration ?? 0.3,
+            };
+        };
+
+        const finishActiveTurn = () => {
+            if (!activeTurn) return;
+            const { move, cubies: sliceCubies } = activeTurn;
+
+            pivotGroup.rotation[move.axis] = move.dir * (Math.PI / 2);
+            pivotGroup.updateMatrixWorld(true);
+
+            sliceCubies.forEach((c) => {
+                cubeRoot.attach(c);
+
+                const gx = Math.round(c.position.x / SPACING);
+                const gy = Math.round(c.position.y / SPACING);
+                const gz = Math.round(c.position.z / SPACING);
+                c.userData.grid = { x: gx, y: gy, z: gz };
+                c.position.set(gx * SPACING, gy * SPACING, gz * SPACING);
+                c.scale.set(1, 1, 1);
+
+                // Ajuste ortogonal exacto para evitar cualquier deriva de punto flotante
+                snapMat.makeRotationFromQuaternion(c.quaternion);
+                const e = snapMat.elements;
+                e[0] = Math.round(e[0]);
+                e[1] = Math.round(e[1]);
+                e[2] = Math.round(e[2]);
+                e[4] = Math.round(e[4]);
+                e[5] = Math.round(e[5]);
+                e[6] = Math.round(e[6]);
+                e[8] = Math.round(e[8]);
+                e[9] = Math.round(e[9]);
+                e[10] = Math.round(e[10]);
+                c.quaternion.setFromRotationMatrix(snapMat);
+            });
+
+            if (move.record !== false) {
+                recordInHistory({
+                    axis: move.axis,
+                    layer: move.layer,
+                    dir: move.dir,
+                });
+            }
+
+            activeTurn = null;
+            updateHudStatus();
+        };
+
+        // Curva mecánica suave con encastre preciso al final
+        const easeMechanical = (t: number): number => {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        };
+
+        // Controles del HUD: MEZCLAR y RESOLVER
+        scrambleBtn?.addEventListener("click", () => {
+            isSolving = false;
+            moveQueue.length = 0;
+            for (let i = 0; i < 8; i++) {
+                const m = pickRandomMove();
+                m.duration = 0.17;
+                moveQueue.push(m);
+            }
+            // Da margen amplio para que el usuario inspeccione o pulse RESOLVER
+            autoCooldown = 10.0;
+            autoPhase = "solve";
+        });
+
+        solveBtn?.addEventListener("click", () => {
+            moveQueue.length = 0;
+            isSolving = true;
+            autoCooldown = 3.2;
+            autoPhase = "scramble";
+            autoStepsLeft = 4;
+            updateHudStatus();
+        });
+
+        // =====================================================================
+        // ÓRBITA INTERACTIVA CON ARRASTRE + CLIC RÁPIDO PARA GIRAR UNA CAPA
+        // =====================================================================
+        let isDragging = false;
+        let downX = 0;
+        let downY = 0;
+        let prevX = 0;
+        let prevY = 0;
+        let velX = 0;
+        let velY = 0;
+        let targetTiltX = 0;
+        let targetTiltY = 0;
+
+        host.addEventListener("pointerdown", (e: PointerEvent) => {
+            isDragging = true;
+            downX = e.clientX;
+            downY = e.clientY;
+            prevX = e.clientX;
+            prevY = e.clientY;
+            host.setPointerCapture(e.pointerId);
+        });
+
+        host.addEventListener("pointermove", (e: PointerEvent) => {
+            const rect = host.getBoundingClientRect();
+            const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            const normY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+
+            targetTiltY = normX * 0.16;
+            targetTiltX = -normY * 0.14;
+
+            if (isDragging) {
+                const dx = e.clientX - prevX;
+                const dy = e.clientY - prevY;
+                velY = dx * 0.0085;
+                velX = dy * 0.0085;
+                orbitGroup.rotation.y += velY;
+                orbitGroup.rotation.x += velX;
+                prevX = e.clientX;
+                prevY = e.clientY;
+            }
+        });
+
+        const endPointer = (e: PointerEvent) => {
+            if (!isDragging) return;
+            isDragging = false;
+            if (host.hasPointerCapture(e.pointerId)) {
+                host.releasePointerCapture(e.pointerId);
+            }
+
+            // Si fue un clic limpio sin arrastrar, ejecuta un giro táctico de 90°
+            const movedDist = Math.hypot(
+                e.clientX - downX,
+                e.clientY - downY
+            );
+            if (movedDist < 5 && !isSolving && moveQueue.length < 3) {
+                const m = pickRandomMove();
+                m.duration = 0.24;
+                moveQueue.push(m);
+                autoCooldown = 7.0;
+                autoPhase = "solve";
+            }
+        };
+
+        host.addEventListener("pointerup", endPointer);
+        host.addEventListener("pointercancel", endPointer);
+        host.addEventListener("pointerleave", () => {
+            if (!isDragging) {
+                targetTiltX = 0;
+                targetTiltY = 0;
+            }
+        });
+
+        // Redimensionamiento responsivo
+        const updateSize = () => {
+            const { clientWidth, clientHeight } = host;
+            if (clientWidth === 0 || clientHeight === 0) return;
+            camera.aspect = clientWidth / clientHeight;
+            camera.position.z = clientWidth < 430 ? 8.35 : 7.5;
+            camera.updateProjectionMatrix();
+            renderer.setSize(clientWidth, clientHeight);
+        };
+        updateSize();
+
+        const resizeObserver = new ResizeObserver(updateSize);
+        resizeObserver.observe(host);
+
+        // Pausa automática fuera de pantalla
+        let isVisible = true;
+        const intersectionObserver = new IntersectionObserver(
+            (entries) => {
+                isVisible = entries[0]?.isIntersecting ?? true;
+            },
+            { threshold: 0.05 }
+        );
+        intersectionObserver.observe(host);
+
+        const clock = new Clock();
+
+        const animate = () => {
+            requestAnimationFrame(animate);
+            if (!isVisible) return;
+
+            const dt = Math.min(clock.getDelta(), 0.05);
+            const elapsed = clock.getElapsedTime();
+
+            // 1. Procesamiento del giro activo o siguiente en cola
+            if (activeTurn) {
+                activeTurn.elapsed += dt;
+                const progress = Math.min(
+                    activeTurn.elapsed / activeTurn.duration,
+                    1
+                );
+                const eased = easeMechanical(progress);
+                pivotGroup.rotation[activeTurn.move.axis] =
+                    activeTurn.move.dir * (Math.PI / 2) * eased;
+
+                if (progress >= 1) {
+                    finishActiveTurn();
+                }
+            } else if (isSolving) {
+                if (moveHistory.length > 0) {
+                    const last = moveHistory.pop()!;
+                    updateHudStatus();
+                    startTurn({
+                        axis: last.axis,
+                        layer: last.layer,
+                        dir: (last.dir === 1 ? -1 : 1) as 1 | -1,
+                        duration: 0.16,
+                        record: false,
+                    });
+                } else {
+                    isSolving = false;
+                    updateHudStatus();
+                }
+            } else if (moveQueue.length > 0) {
+                const next = moveQueue.shift()!;
+                startTurn(next);
+            } else {
+                // Ciclo autónomo demostrativo: mezcla 4 movimientos, pausa y los resuelve
+                autoCooldown -= dt;
+                if (autoCooldown <= 0) {
+                    if (autoPhase === "scramble") {
+                        const m = pickRandomMove();
+                        m.duration = 0.34;
+                        startTurn(m);
+                        autoStepsLeft--;
+                        if (autoStepsLeft <= 0) {
+                            autoPhase = "solve";
+                            autoCooldown = 1.6;
+                        } else {
+                            autoCooldown = 0.18;
+                        }
+                    } else {
+                        if (moveHistory.length > 0) {
+                            isSolving = true;
+                            updateHudStatus();
+                        }
+                        autoPhase = "scramble";
+                        autoStepsLeft = 4;
+                        autoCooldown = 2.6;
+                    }
+                }
+            }
+
+            // 2. Rotación orbital suave e inercia de arrastre
+            if (!isDragging) {
+                orbitGroup.rotation.y += velY + dt * 0.12;
+                orbitGroup.rotation.x += velX;
+                velX *= 0.92;
+                velY *= 0.92;
+            }
+
+            // Flotación sutil y respuesta al puntero
+            cubeRoot.position.y = Math.sin(elapsed * 1.4) * 0.06;
+            compassDial.rotation.z -= dt * 0.06;
+            telemetryPoints.rotation.y = elapsed * 0.04;
+
+            masterRig.rotation.x +=
+                (targetTiltX - masterRig.rotation.x) * 0.08;
+            masterRig.rotation.y +=
+                (targetTiltY - masterRig.rotation.y) * 0.08;
+
+            renderer.render(scene, camera);
+        };
+
+        animate();
+    }
+</script>

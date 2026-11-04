@@ -1,163 +1,202 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
-import AstroIcon from "./icons/AstroIcon.astro";
-import JavaScriptIcon from "./icons/JavaScriptIcon.astro";
-import TypeScriptIcon from "./icons/TypeScriptIcon.astro";
-import NodeIcon from "./icons/NodeIcon.astro";
-import JavaIcon from "./icons/JavaIcon.astro";
-import KotlinIcon from "./icons/KotlinIcon.astro";
-import ReactIcon from "./icons/ReactIcon.astro";
-import TailwindIcon from "./icons/TailwindIcon.astro";
-import PostgresqlIcon from "./icons/PostgresqlIcon.astro";
-import MysqlIcon from "./icons/MysqlIcon.astro";
-import MariadbIcon from "./icons/MariadbIcon.astro";
-import SqlLiteIcon from "./icons/SqlLiteIcon.astro";
-import MongodbIcon from "./icons/MongodbIcon.astro";
-import PythonIcon from "./icons/PythonIcon.astro";
-import DockerIcon from "./icons/DockerIcon.astro";
-import GitIcon from "./icons/GitIcon.astro";
-
-// Importamos el cubo 3D aquí adentro
 import HeroVisual3D from "./HeroVisual3D.astro";
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-
-const techStack = [
-    {
-        category: "Frontend",
-        technologies: [
-            { name: "React", icon: ReactIcon },
-            { name: "Astro", icon: AstroIcon },
-            { name: "JavaScript", icon: JavaScriptIcon },
-            { name: "TypeScript", icon: TypeScriptIcon },
-            { name: "Tailwind", icon: TailwindIcon },
-        ],
-    },
-    {
-        category: "Database",
-        technologies: [
-            { name: "PostgreSQL", icon: PostgresqlIcon },
-            { name: "MySQL", icon: MysqlIcon },
-            { name: "MariaDB", icon: MariadbIcon },
-            { name: "MongoDB", icon: MongodbIcon },
-            { name: "SQLite", icon: SqlLiteIcon },
-        ],
-    },
-    {
-        category: "Backend & Systems",
-        technologies: [
-            { name: "Node.js", icon: NodeIcon },
-            { name: "Java", icon: JavaIcon },
-            { name: "Kotlin", icon: KotlinIcon },
-            { name: "Python", icon: PythonIcon },
-            { name: "Docker", icon: DockerIcon },
-            { name: "Git", icon: GitIcon },
-        ],
-    },
-];
 ---
 
 <section
-    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 md:pt-8 md:pb-24"
+    aria-label="Presentación principal"
+    class="w-full border-b border-[var(--border-strong)]"
 >
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        <div class="lg:col-span-6 flex flex-col items-start">
-            <div
-                class="inline-flex items-center px-4 py-1.5 mb-8 text-sm font-medium rounded-full bg-morado/10 text-green-600 dark:bg-morado-neon/10 border border-morado/20 backdrop-blur-sm"
-            >
+    <!-- Franja superior de estado y ubicación real -->
+    <div
+        class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/80"
+    >
+        <div class="inline-flex items-center gap-2.5">
+            <span class="relative flex h-2.5 w-2.5">
                 <span
-                    class="flex w-2 h-2 rounded-full bg-green-500 mr-3 animate-pulse"
+                    class="animate-ping absolute inline-flex h-full w-full bg-[var(--accent-cobalt)] dark:bg-[var(--accent-cyan)] opacity-75"
                 ></span>
-                {t("hero.badge")}
-            </div>
-
-            <h1
-                id="sobre-mi"
-                class="scroll-mt-14 text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6 leading-tight"
-            >
-                {t("hero.title.prefix")}
-                <br class="hidden lg:block" />
                 <span
-                    class="bg-gradient-to-r from-morado to-morado-neon bg-clip-text text-transparent"
-                >
-                    {t("hero.title.highlight")}
-                </span>
-            </h1>
-
-            <div class="max-w-2xl mb-10 mt-4">
-                <h2
-                    class="text-3xl font-bold text-gray-900 dark:text-white mb-4"
-                >
-                    {t("hero.whoami")}
-                </h2>
-                <p
-                    class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed"
-                >
-                    {t("hero.description")}
-                </p>
-            </div>
-
-            <div class="flex flex-wrap gap-4">
-                <a
-                    href="#proyectos"
-                    class="px-8 py-3 text-base font-bold text-white rounded-xl bg-morado hover:bg-morado-neon hover:shadow-[0_0_20px_var(--color-morado-neon)] transition-all hover:-translate-y-1"
-                >
-                    {t("hero.download-cv")}
-                </a>
-                <a
-                    href="https://github.com/tu-usuario"
-                    target="_blank"
-                    class="px-8 py-3 text-base font-bold transition-all border border-gray-300 dark:border-gray-700 rounded-xl text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 hover:-translate-y-1"
-                >
-                    GitHub
-                </a>
-            </div>
-        </div>
-
-        <div class="lg:col-span-6 w-full relative">
-            <div
-                class="absolute inset-0 bg-gradient-to-tr from-morado/20 to-transparent blur-3xl rounded-full z-0 opacity-50 transform scale-90"
+                    class="relative inline-flex h-2.5 w-2.5 bg-[var(--accent-cobalt)] dark:bg-[var(--accent-cyan)]"
+                ></span>
+            </span>
+            <span
+                class="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--fg-primary)]"
             >
-            </div>
-            <div class="relative z-10">
-                <HeroVisual3D />
-            </div>
+                Disponible para trabajar · Incorporación inmediata
+            </span>
         </div>
+
+        <span
+            class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-muted)]"
+        >
+            POSADAS, MISIONES (AR) // REMOTO & PRESENCIAL
+        </span>
     </div>
 
-    <div class="mt-20 w-full">
-        <h2
-            class="text-3xl font-extrabold bg-gradient-to-r from-morado to-morado-neon bg-clip-text text-transparent mb-10 tracking-tight text-center"
+    <!-- Grilla principal asimétrica: 7 columnas contenido / 5 columnas Cubo de Rubik 3D -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <!-- Columna izquierda: Identidad, propuesta de valor y acciones -->
+        <div
+            class="lg:col-span-7 flex flex-col justify-between bg-[var(--bg-surface)] border-b lg:border-b-0 lg:border-r border-[var(--border-strong)] relative"
         >
-            {t("hero.tech-stack")}
-        </h2>
+            <div class="px-6 sm:px-10 lg:px-12 pt-10 pb-10 sm:pt-14 sm:pb-12">
+                <!-- Etiqueta índice -->
+                <div
+                    class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] mb-6"
+                >
+                    <span>[ 00 ]</span>
+                    <span class="w-6 h-[1px] bg-current"></span>
+                    <span>ARQUITECTURA & CÓDIGO</span>
+                </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-            {
-                techStack.map((group) => (
-                    <div class="bg-white/80 dark:bg-gray-900/60 backdrop-blur-md border border-gray-200/80 dark:border-gray-800/80 rounded-2xl p-6 shadow-lg flex flex-col items-center hover:border-morado/30 transition-all group h-full">
-                        <h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-6 uppercase tracking-wider group-hover:text-morado transition-colors text-center">
-                            {group.category}
-                        </h3>
-                        <div class="flex flex-wrap justify-center gap-5">
-                            {group.technologies.map((tech) => (
-                                <div
-                                    class="flex flex-col items-center gap-2 w-[60px]"
-                                    title={tech.name}
-                                >
-                                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-gray-200 dark:bg-[#111827] border border-gray-300 dark:border-gray-800 p-2.5 shadow-sm transition-all hover:scale-110 hover:border-morado/50 hover:shadow-[0_0_15px_var(--color-morado-neon)] cursor-pointer">
-                                        <tech.icon class="w-full h-full text-gray-800 dark:text-gray-300 drop-shadow-sm" />
-                                    </div>
-                                    <span class="text-[11px] font-semibold text-gray-700 dark:text-gray-300 text-center leading-tight">
-                                        {tech.name}
-                                    </span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                ))
-            }
+                <!-- Titular brutalista de alto contraste -->
+                <h1
+                    class="font-display font-bold tracking-[-0.04em] text-[var(--fg-primary)] leading-[0.98]"
+                >
+                    <span
+                        class="block text-4xl sm:text-6xl xl:text-[4.25rem] uppercase mb-2 sm:mb-3"
+                    >
+                        Pablo Imlauer
+                    </span>
+                    <span
+                        class="block text-2xl sm:text-4xl xl:text-[2.65rem] font-semibold text-[var(--fg-secondary)] leading-[1.15]"
+                    >
+                        Desarrollador de Software{" "}
+                        <span
+                            class="inline-block mt-1.5 sm:mt-0 px-3 py-0.5 bg-[var(--accent-cobalt)] text-white font-bold uppercase tracking-[-0.02em] border border-[var(--border-strong)] dark:border-[var(--accent-cyan)] shadow-[4px_4px_0px_#070b14] dark:shadow-[4px_4px_0px_#00e5ff]"
+                        >
+                            Full Stack
+                        </span>
+                    </span>
+                </h1>
+
+                <!-- Bajada limpia y directa -->
+                <p
+                    class="mt-7 max-w-xl text-base sm:text-lg text-[var(--fg-secondary)] leading-relaxed font-normal"
+                >
+                    Diseño y construyo software de punta a punta en entornos
+                    web, móviles y de escritorio. Me enfoco en arquitecturas
+                    escalables, código mantenible y resolución ágil de problemas
+                    complejos.
+                </p>
+
+                <!-- Botonera brutalista -->
+                <div class="mt-9 flex flex-wrap items-center gap-3.5">
+                    <a
+                        href="/CV-Pablo-Imlauer.pdf"
+                        download="CV-Pablo-Imlauer.pdf"
+                        class="btn-brutal-primary"
+                    >
+                        <span>Descargar CV</span>
+                        <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="square"
+                                d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"></path>
+                        </svg>
+                    </a>
+
+                    <a
+                        href="https://github.com/RionakAsume"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-brutal-secondary group"
+                    >
+                        <svg
+                            class="w-4 h-4 fill-current"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                            ></path>
+                        </svg>
+                        <span>GitHub</span>
+                        <span
+                            class="text-[var(--fg-muted)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                        >
+                            ↗
+                        </span>
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/imlauerpablo"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-brutal-secondary group"
+                    >
+                        <svg
+                            class="w-4 h-4 fill-current"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                            ></path>
+                        </svg>
+                        <span>LinkedIn</span>
+                        <span
+                            class="text-[var(--fg-muted)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                        >
+                            ↗
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Franja inferior de especificaciones rápidas -->
+            <div
+                class="grid grid-cols-1 sm:grid-cols-3 border-t border-[var(--border-subtle)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] bg-[var(--bg-elevated)]/55"
+            >
+                <div class="px-6 py-4">
+                    <span
+                        class="block font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--fg-muted)] mb-1"
+                    >
+                        PLATAFORMAS
+                    </span>
+                    <span
+                        class="font-display font-bold text-sm text-[var(--fg-primary)]"
+                    >
+                        Web · Mobile · Escritorio
+                    </span>
+                </div>
+                <div class="px-6 py-4">
+                    <span
+                        class="block font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--fg-muted)] mb-1"
+                    >
+                        ALCANCE TÉCNICO
+                    </span>
+                    <span
+                        class="font-display font-bold text-sm text-[var(--fg-primary)]"
+                    >
+                        Frontend · Backend · Datos
+                    </span>
+                </div>
+                <div class="px-6 py-4">
+                    <span
+                        class="block font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--fg-muted)] mb-1"
+                    >
+                        MODALIDAD
+                    </span>
+                    <span
+                        class="font-display font-bold text-sm text-[var(--fg-primary)]"
+                    >
+                        Remoto & Presencial (AR)
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha: Cubo de Rubik 3D interactivo -->
+        <div class="lg:col-span-5 relative flex flex-col">
+            <HeroVisual3D />
         </div>
     </div>
 </section>
