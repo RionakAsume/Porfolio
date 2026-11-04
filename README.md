@@ -1,46 +1,79 @@
-# Astro Starter Kit: Basics
+# Porfolio Profesional — Pablo Imlauer
 
-```sh
-npm create astro@latest -- --template basics
-```
+Porfolio web personal desarrollado con una estética **Brutalist Aerospace Tech**, enfocado en presentar proyectos reales de ingeniería de software, arquitectura de sistemas y experiencia técnica de punta a punta.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Características Principales
 
-## 🚀 Project Structure
+- **Sistema de Diseño Dual (Light / Dark):** Variables CSS estructuradas para modo claro (*Anodized Titanium*) y modo oscuro (*Obsidian Aerospace*), con persistencia en `localStorage` y sincronización en vivo con la escena 3D.
+- **Cubo de Rubik 3×3×3 Interactivo (Three.js):** Escena WebGL construida a medida con geometría biselada (`RoundedBoxGeometry`), rotación orbital, giro mecánico de capas por clic, modo autónomo, mezcla (`MEZCLAR`) y resolución algorítmica (`RESOLVER ⚡`).
+- **Matriz de Stack Filtrable:** Visualización categorizada de lenguajes, frameworks, motores de bases de datos y herramientas (`Frontend`, `Backend & Ops`, `Datos`).
+- **Casos de Estudio y Lightbox Interactivo:** Fichas técnicas de arquitectura con detección automática de capturas en tiempo de compilación (`fs.existsSync` sobre `public/proyectos/`) y visor a pantalla completa con navegación por flechas (`←` / `→` y teclado).
+- **Contacto Directo Resiliente:** Copiado instantáneo de email al portapapeles, accesos directos a redes profesionales y formulario híbrido compatible con Formspree/Web3Forms o cliente de correo nativo (`mailto:`).
 
-Inside of your Astro project, you'll see the following folders and files:
+## Stack Tecnológico
+
+- **Framework:** [Astro 6](https://astro.build/)
+- **Estilos:** [Tailwind CSS v4](https://tailwindcss.com/) + CSS Custom Properties
+- **Gráficos 3D:** [Three.js](https://threejs.org/) + TypeScript
+- **Tipografías:** `Space Grotesk`, `IBM Plex Sans`, `JetBrains Mono`
+
+## Estructura del Proyecto
 
 ```text
-/
+porfolio-dev/
 ├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+│   ├── CV-Pablo-Imlauer.pdf        # CV técnico descargable (Desarrollo de Software)
+│   └── proyectos/                  # Capturas reales detectadas automáticamente en el build
+│       ├── pos-despensa-1.png
+│       ├── pos-despensa-2.png
+│       └── pos-despensa-3.png
+├── src/
+│   ├── components/
+│   │   ├── header.astro            # Navegación indexada sticky y selector de tema LED
+│   │   ├── Hero.astro              # Presentación principal asimétrica 7/5
+│   │   ├── HeroVisual3D.astro      # Motor 3D del Cubo de Rubik 3x3x3 en Three.js
+│   │   ├── About.astro             # Perfil técnico y matriz interactiva de tecnologías
+│   │   ├── Projects.astro          # Casos de estudio, módulos secundarios y Lightbox
+│   │   ├── Experience.astro        # Línea de tiempo cronológica de experiencia y formación
+│   │   ├── Contact.astro           # Canales directos, formulario y pie de página
+│   │   └── icons/                  # Iconografía SVG vectorial adaptable al tema
+│   ├── layouts/
+│   │   └── Layout.astro            # Shell HTML, metadatos SEO y rieles estructurales
+│   ├── pages/
+│   │   └── index.astro             # Punto de entrada principal (100% Español)
+│   └── styles/
+│       └── global.css              # Tokens de color, grillas técnicas y utilidades brutalistas
+├── astro.config.mjs
+├── package.json
+└── tsconfig.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Instalación y Desarrollo Local
 
-## 🧞 Commands
+Ejecutar los siguientes comandos desde el directorio `porfolio-dev`:
 
-All commands are run from the root of the project, from a terminal:
+```bash
+# Instalar dependencias
+npm install
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+# Iniciar servidor de desarrollo en http://localhost:4321
+npm run dev
 
-## 👀 Want to learn more?
+# Generar compilación estática de producción en ./dist
+npm run build
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+# Previsualizar la compilación de producción localmente
+npm run preview
+```
+
+## Guía de Mantenimiento
+
+- **Agregar capturas de proyectos:** Colocar las imágenes en `public/proyectos/` respetando los nombres configurados en `src/components/Projects.astro` (por ejemplo, `worksing-1.png` y `worksing-2.png`). Al compilar o recargar el servidor, la pestaña de capturas se activa automáticamente como vista principal del proyecto.
+- **Activar envío directo en el formulario de contacto:** Definir el endpoint de Formspree o Web3Forms en la constante `FORM_ACTION_ENDPOINT` dentro de `src/components/Contact.astro`. Si permanece vacío, el formulario opera automáticamente mediante `mailto:`.
+
+## Autor
+
+**Pablo Imlauer** — Desarrollador de Software Full Stack  
+- LinkedIn: [linkedin.com/in/imlauerpablo](https://www.linkedin.com/in/imlauerpablo)  
+- GitHub: [github.com/RionakAsume](https://github.com/RionakAsume)  
+- Email: [imlauerpablo@gmail.com](mailto:imlauerpablo@gmail.com)
