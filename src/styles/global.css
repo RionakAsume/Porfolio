@@ -1,20 +1,243 @@
 @import "tailwindcss";
 
-/* Configuración de modo oscuro */
+/* Modo oscuro controlado por clase .dark en <html> */
 @custom-variant dark (&:is(.dark *));
 
-/* Paleta de colores personalizados */
 @theme {
-  --color-morado: #6c2bbf;
-  --color-morado-neon: #9c5cf2;
-  
-  --animate-fondo-fluido: fluido 12s ease infinite;
-  
-  /* Definimos el movimiento fluido */
-  @keyframes fluido {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ==========================================================================
+   SISTEMA DE COLOR: AEROESPACIAL BRUTALISTA
+   Modo Claro: Titanio Anodizado + Tinta Carbón + Cobalto Eléctrico
+   Modo Oscuro: Negro Obsidiana + Plata Metálica + Cobalto / Cian Criogénico
+   ========================================================================== */
+
+:root {
+  --bg-base: #eaf0f7;
+  --bg-surface: #ffffff;
+  --bg-panel: #dfe7f2;
+  --bg-elevated: #f3f7fc;
+
+  --fg-primary: #070b14;
+  --fg-secondary: #2c3a4f;
+  --fg-muted: #566882;
+
+  --border-strong: #0c1424;
+  --border-subtle: #bccae0;
+
+  --accent-cobalt: #0044ff;
+  --accent-cobalt-hover: #0033cc;
+  --accent-cyan: #007799;
+  --accent-cyan-vivid: #00d4ff;
+
+  --shadow-hard: 4px 4px 0px #070b14;
+  --shadow-hard-hover: 6px 6px 0px #0044ff;
+  --shadow-cobalt: 4px 4px 0px #0044ff;
+
+  --grid-color: rgba(12, 20, 36, 0.055);
+  --glow-subtle: rgba(0, 68, 255, 0.08);
+}
+
+.dark {
+  --bg-base: #05070c;
+  --bg-surface: #0a0f18;
+  --bg-panel: #0e1522;
+  --bg-elevated: #131d2e;
+
+  --fg-primary: #edf3fc;
+  --fg-secondary: #94a5be;
+  --fg-muted: #5a6d87;
+
+  --border-strong: #273752;
+  --border-subtle: #162133;
+
+  --accent-cobalt: #1a66ff;
+  --accent-cobalt-hover: #3377ff;
+  --accent-cyan: #00e5ff;
+  --accent-cyan-vivid: #00e5ff;
+
+  --shadow-hard: 4px 4px 0px #00e5ff;
+  --shadow-hard-hover: 6px 6px 0px #00e5ff;
+  --shadow-cobalt: 4px 4px 0px #1a66ff;
+
+  --grid-color: rgba(0, 229, 255, 0.038);
+  --glow-subtle: rgba(0, 229, 255, 0.09);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-base);
+    color: var(--fg-primary);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    color: var(--fg-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--accent-cobalt);
+    color: #ffffff;
   }
 }
 
+/* Grilla arquitectónica de precisión */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Patrón diagonal técnico para barras de corte brutalistas */
+.bg-hazard-tech {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    var(--grid-color) 6px,
+    var(--grid-color) 12px
+  );
+}
+
+/* Botón primario brutalista con sombra mecánica sólida */
+.btn-brutal-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: var(--accent-cobalt);
+  color: #ffffff;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-hard);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.875rem 1.5rem;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+              background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.dark .btn-brutal-primary {
+  border-color: var(--accent-cyan);
+}
+
+.btn-brutal-primary:hover {
+  background-color: var(--accent-cobalt-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-hover);
+}
+
+.btn-brutal-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--border-strong);
+}
+
+/* Botón secundario brutalista */
+.btn-brutal-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.875rem 1.35rem;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.15s ease,
+              color 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-brutal-secondary:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--accent-cobalt);
+  box-shadow: var(--shadow-cobalt);
+  color: var(--accent-cobalt);
+}
+
+.dark .btn-brutal-secondary:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 4px 4px 0px var(--accent-cyan);
+}
+
+.btn-brutal-secondary:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+/* Cruces de registro (+) para intersecciones técnicas */
+.reg-cross {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.reg-cross::before,
+.reg-cross::after {
+  content: "";
+  position: absolute;
+  background-color: var(--accent-cyan);
+}
+
+.reg-cross::before {
+  top: 4px;
+  left: 0;
+  width: 9px;
+  height: 1px;
+}
+
+.reg-cross::after {
+  left: 4px;
+  top: 0;
+  width: 1px;
+  height: 9px;
+}
+
+/* Barra de scroll técnica */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+  border-left: 1px solid var(--border-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cobalt);
+}
