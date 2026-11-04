@@ -1,0 +1,358 @@
+---
+import AstroIcon from "./icons/AstroIcon.astro";
+import JavaScriptIcon from "./icons/JavaScriptIcon.astro";
+import TypeScriptIcon from "./icons/TypeScriptIcon.astro";
+import NodeIcon from "./icons/NodeIcon.astro";
+import JavaIcon from "./icons/JavaIcon.astro";
+import KotlinIcon from "./icons/KotlinIcon.astro";
+import ReactIcon from "./icons/ReactIcon.astro";
+import TailwindIcon from "./icons/TailwindIcon.astro";
+import ViteIcon from "./icons/ViteIcon.astro";
+import PostgresqlIcon from "./icons/PostgresqlIcon.astro";
+import MysqlIcon from "./icons/MysqlIcon.astro";
+import MariadbIcon from "./icons/MariadbIcon.astro";
+import SqlLiteIcon from "./icons/SqlLiteIcon.astro";
+import MongodbIcon from "./icons/MongodbIcon.astro";
+import PythonIcon from "./icons/PythonIcon.astro";
+import DockerIcon from "./icons/DockerIcon.astro";
+import GitIcon from "./icons/GitIcon.astro";
+
+const technologies = [
+    // Frontend
+    { name: "React", group: "frontend", tag: "UI // FE", Icon: ReactIcon },
+    { name: "Astro", group: "frontend", tag: "SSR // FE", Icon: AstroIcon },
+    { name: "TypeScript", group: "frontend", tag: "TYPES // FE", Icon: TypeScriptIcon },
+    { name: "JavaScript", group: "frontend", tag: "CORE // FE", Icon: JavaScriptIcon },
+    { name: "Tailwind CSS", group: "frontend", tag: "STYLE // FE", Icon: TailwindIcon },
+    { name: "Vite", group: "frontend", tag: "BUILD // FE", Icon: ViteIcon },
+
+    // Backend & Sistemas
+    { name: "Node · Express / Nest", group: "backend", tag: "API // BE", Icon: NodeIcon },
+    { name: "Java", group: "backend", tag: "JVM // BE", Icon: JavaIcon },
+    { name: "Kotlin", group: "backend", tag: "MOBILE // BE", Icon: KotlinIcon },
+    { name: "Python", group: "backend", tag: "SCRIPT // BE", Icon: PythonIcon },
+    { name: "Docker", group: "backend", tag: "CONTAINER // OPS", Icon: DockerIcon },
+    { name: "Git · GitHub · Jira", group: "backend", tag: "WORKFLOW // OPS", Icon: GitIcon },
+
+    // Bases de Datos
+    { name: "PostgreSQL", group: "database", tag: "RELACIONAL // DB", Icon: PostgresqlIcon },
+    { name: "MySQL", group: "database", tag: "RELACIONAL // DB", Icon: MysqlIcon },
+    { name: "MariaDB", group: "database", tag: "RELACIONAL // DB", Icon: MariadbIcon },
+    { name: "MongoDB", group: "database", tag: "DOCUMENTAL // DB", Icon: MongodbIcon },
+    { name: "SQLite", group: "database", tag: "EMBEBIDA // DB", Icon: SqlLiteIcon },
+];
+
+const filters = [
+    { id: "all", label: "Todos", count: "17" },
+    { id: "frontend", label: "Frontend", count: "06" },
+    { id: "backend", label: "Backend & Ops", count: "06" },
+    { id: "database", label: "Datos", count: "05" },
+];
+---
+
+<section
+    id="sobre-mi"
+    aria-labelledby="about-heading"
+    class="scroll-mt-16 w-full border-b border-[var(--border-strong)]"
+>
+    <!-- Encabezado estructural de sección -->
+    <div
+        class="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--border-strong)] bg-[var(--bg-surface)]"
+    >
+        <div
+            class="lg:col-span-2 px-6 sm:px-8 py-5 lg:py-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] flex items-center justify-between lg:justify-center bg-[var(--bg-elevated)]/70"
+        >
+            <span
+                class="font-display font-bold text-3xl sm:text-5xl tracking-[-0.04em] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]"
+            >
+                01
+            </span>
+            <span
+                class="lg:hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-muted)]"
+            >
+                // PERFIL & STACK
+            </span>
+        </div>
+
+        <div
+            class="lg:col-span-10 px-6 sm:px-10 py-6 lg:py-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+        >
+            <div>
+                <span
+                    class="hidden lg:block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--fg-muted)] mb-1.5"
+                >
+                    PERFIL TÉCNICO // MATRIZ DE HERRAMIENTAS
+                </span>
+                <h2
+                    id="about-heading"
+                    class="font-display font-bold text-2xl sm:text-4xl tracking-[-0.03em] uppercase text-[var(--fg-primary)]"
+                >
+                    Sobre mí & Stack Tecnológico
+                </h2>
+            </div>
+
+            <span
+                class="font-mono text-xs text-[var(--fg-secondary)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 self-start sm:self-auto"
+            >
+                17 TECNOLOGÍAS OPERATIVAS
+            </span>
+        </div>
+    </div>
+
+    <!-- Cuerpo asimétrico: 5 columnas narrativa / 7 columnas matriz interactiva -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <!-- Columna izquierda: ¿Quién soy? + Pilares operativos -->
+        <div
+            class="lg:col-span-5 flex flex-col justify-between bg-[var(--bg-surface)] border-b lg:border-b-0 lg:border-r border-[var(--border-strong)]"
+        >
+            <div class="px-6 sm:px-10 py-9 sm:py-11">
+                <div
+                    class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] mb-5"
+                >
+                    <span>// ¿QUIÉN SOY?</span>
+                </div>
+
+                <p
+                    class="font-display font-semibold text-xl sm:text-2xl leading-[1.3] tracking-[-0.02em] text-[var(--fg-primary)] mb-5"
+                >
+                    Mi motor como desarrollador es el aprendizaje continuo y la
+                    resolución de problemas técnicos complejos.
+                </p>
+
+                <p
+                    class="text-base text-[var(--fg-secondary)] leading-relaxed"
+                >
+                    Construyo soluciones de punta a punta y me adapto sin
+                    fricción a proyectos ya iniciados. Si no conozco una
+                    tecnología, la investigo y la domino; mi objetivo siempre es
+                    aplicar la mejor arquitectura para entregar software
+                    escalable y de alta calidad.
+                </p>
+            </div>
+
+            <!-- Bloques operativos rectos de alto contraste -->
+            <div
+                class="border-t border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)] bg-[var(--bg-elevated)]/40"
+            >
+                <div class="px-6 sm:px-10 py-5 flex gap-4 items-start">
+                    <span
+                        class="font-mono text-xs font-bold text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] pt-0.5 shrink-0"
+                    >
+                        [01.A]
+                    </span>
+                    <div>
+                        <h3
+                            class="font-display font-bold text-sm uppercase tracking-wide text-[var(--fg-primary)]"
+                        >
+                            Desarrollo Punta a Punta
+                        </h3>
+                        <p class="text-sm text-[var(--fg-secondary)] mt-1">
+                            Interfaces ágiles, servidores con Express/NestJS o
+                            Java y persistencia SQL o NoSQL según la escala.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="px-6 sm:px-10 py-5 flex gap-4 items-start">
+                    <span
+                        class="font-mono text-xs font-bold text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] pt-0.5 shrink-0"
+                    >
+                        [01.B]
+                    </span>
+                    <div>
+                        <h3
+                            class="font-display font-bold text-sm uppercase tracking-wide text-[var(--fg-primary)]"
+                        >
+                            Integración sin Fricción
+                        </h3>
+                        <p class="text-sm text-[var(--fg-secondary)] mt-1">
+                            Lectura rápida de bases de código existentes para
+                            sumarme a proyectos activos y aportar valor desde el
+                            inicio.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="px-6 sm:px-10 py-5 flex gap-4 items-start">
+                    <span
+                        class="font-mono text-xs font-bold text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] pt-0.5 shrink-0"
+                    >
+                        [01.C]
+                    </span>
+                    <div>
+                        <h3
+                            class="font-display font-bold text-sm uppercase tracking-wide text-[var(--fg-primary)]"
+                        >
+                            Dominio Autodidacta
+                        </h3>
+                        <p class="text-sm text-[var(--fg-secondary)] mt-1">
+                            Investigación profunda de documentación oficial para
+                            incorporar nuevas herramientas según lo requiera el
+                            sistema.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha: Matriz Brutalista de Stack Tecnológico -->
+        <div class="lg:col-span-7 flex flex-col bg-[var(--bg-base)]">
+            <!-- Barra de filtros interactivos -->
+            <div
+                class="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-7 py-4 bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]"
+            >
+                <div
+                    role="tablist"
+                    aria-label="Filtrar tecnologías por capa"
+                    class="flex flex-wrap gap-2"
+                >
+                    {
+                        filters.map((f, idx) => (
+                            <button
+                                type="button"
+                                role="tab"
+                                aria-selected={idx === 0 ? "true" : "false"}
+                                data-stack-filter={f.id}
+                                class:list={[
+                                    "stack-filter-btn px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer",
+                                    idx === 0
+                                        ? "bg-[var(--accent-cobalt)] text-white border-[var(--border-strong)] dark:border-[var(--accent-cyan)] shadow-[2px_2px_0px_#070b14] dark:shadow-[2px_2px_0px_#00e5ff]"
+                                        : "bg-[var(--bg-elevated)] text-[var(--fg-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]",
+                                ]}
+                            >
+                                <span>{f.label}</span>
+                                <span class="ml-1 opacity-75">[{f.count}]</span>
+                            </button>
+                        ))
+                    }
+                </div>
+            </div>
+
+            <!-- Celdas compartidas estilo plano de ingeniería -->
+            <div
+                id="stack-matrix"
+                class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-px bg-[var(--border-subtle)] flex-1"
+            >
+                {
+                    technologies.map(({ name, group, tag, Icon }) => (
+                        <div
+                            data-tech-group={group}
+                            class="tech-cell group relative bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] p-5 flex flex-col justify-between min-h-[128px] transition-all duration-200"
+                        >
+                            <span class="cell-accent-bar absolute top-0 left-0 w-full h-[2px] bg-[var(--accent-cobalt)] dark:bg-[var(--accent-cyan)] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200" />
+
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] font-semibold tracking-wider uppercase text-[var(--fg-muted)] group-hover:text-[var(--accent-cobalt)] dark:group-hover:text-[var(--accent-cyan)] transition-colors">
+                                    {tag}
+                                </span>
+                                <span class="cell-led w-1.5 h-1.5 bg-[var(--border-subtle)] group-hover:bg-[var(--accent-cobalt)] dark:group-hover:bg-[var(--accent-cyan)] transition-colors" />
+                            </div>
+
+                            <div class="mt-5 flex items-center gap-3.5">
+                                <div class="w-8 h-8 shrink-0 flex items-center justify-center text-[var(--fg-primary)] transition-transform duration-200 group-hover:scale-110">
+                                    <Icon class="w-full h-full" />
+                                </div>
+                                <span class="font-display font-bold text-sm sm:text-[15px] tracking-[-0.01em] text-[var(--fg-primary)] leading-tight">
+                                    {name}
+                                </span>
+                            </div>
+                        </div>
+                    ))
+                }
+
+                <!-- Celda de cierre asimétrico -->
+                <div
+                    data-tech-group="extra"
+                    class="tech-cell-extra bg-[var(--bg-elevated)]/75 bg-hazard-tech p-5 flex flex-col justify-between min-h-[128px] sm:col-span-1 xl:col-span-3"
+                >
+                    <span
+                        class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]"
+                    >
+                        // EXPANSIÓN CONTINUA
+                    </span>
+                    <p
+                        class="font-mono text-xs text-[var(--fg-secondary)] leading-relaxed mt-3"
+                    >
+                        ¿Tu equipo utiliza otra herramienta? Investigo la
+                        documentación oficial, levanto pruebas de concepto y me
+                        adapto rápido a los estándares del proyecto.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>(
+        ".stack-filter-btn"
+    );
+    const techCells = document.querySelectorAll<HTMLElement>(".tech-cell");
+
+    const activeClasses = [
+        "bg-[var(--accent-cobalt)]",
+        "text-white",
+        "border-[var(--border-strong)]",
+        "dark:border-[var(--accent-cyan)]",
+        "shadow-[2px_2px_0px_#070b14]",
+        "dark:shadow-[2px_2px_0px_#00e5ff]",
+    ];
+
+    const inactiveClasses = [
+        "bg-[var(--bg-elevated)]",
+        "text-[var(--fg-secondary)]",
+        "border-[var(--border-subtle)]",
+        "hover:border-[var(--border-strong)]",
+        "hover:text-[var(--fg-primary)]",
+    ];
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const selected = btn.dataset.stackFilter || "all";
+
+            filterButtons.forEach((b) => {
+                const isCurrent = b === btn;
+                b.setAttribute("aria-selected", String(isCurrent));
+                if (isCurrent) {
+                    b.classList.remove(...inactiveClasses);
+                    b.classList.add(...activeClasses);
+                } else {
+                    b.classList.remove(...activeClasses);
+                    b.classList.add(...inactiveClasses);
+                }
+            });
+
+            techCells.forEach((cell) => {
+                const group = cell.dataset.techGroup;
+                const bar = cell.querySelector<HTMLElement>(".cell-accent-bar");
+                const led = cell.querySelector<HTMLElement>(".cell-led");
+
+                if (selected === "all") {
+                    cell.style.opacity = "1";
+                    cell.style.filter = "none";
+                    bar?.classList.remove("scale-x-100");
+                    led?.classList.remove(
+                        "!bg-[var(--accent-cobalt)]",
+                        "dark:!bg-[var(--accent-cyan)]"
+                    );
+                } else if (group === selected) {
+                    cell.style.opacity = "1";
+                    cell.style.filter = "none";
+                    bar?.classList.add("scale-x-100");
+                    led?.classList.add(
+                        "!bg-[var(--accent-cobalt)]",
+                        "dark:!bg-[var(--accent-cyan)]"
+                    );
+                } else {
+                    cell.style.opacity = "0.22";
+                    cell.style.filter = "grayscale(100%)";
+                    bar?.classList.remove("scale-x-100");
+                    led?.classList.remove(
+                        "!bg-[var(--accent-cobalt)]",
+                        "dark:!bg-[var(--accent-cyan)]"
+                    );
+                }
+            });
+        });
+    });
+</script>

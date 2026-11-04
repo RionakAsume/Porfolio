@@ -1,0 +1,464 @@
+---
+// ============================================================================
+// CONFIGURACIÓN DE CONTACTO Y FORMULARIO — PABLO IMLAUER
+// - Para conectar Formspree: pega tu URL ej. "https://formspree.io/f/xxxxxxx"
+// - O para conectar Web3Forms: pega tu Access Key en WEB3FORMS_ACCESS_KEY
+// ============================================================================
+const CONTACT_EMAIL = "imlauerpablo@gmail.com";
+const LINKEDIN_URL = "https://www.linkedin.com/in/imlauerpablo";
+const GITHUB_URL = "https://github.com/RionakAsume";
+const WHATSAPP_URL =
+    "https://wa.me/5493765079985?text=Hola%20Pablo%2C%20vi%20tu%20porfolio%20de%20desarrollador%20y%20me%20gustar%C3%ADa%20contactarte.";
+const PHONE_DISPLAY = "+54 9 3765 07-9985";
+const CV_URL = "/CV-Pablo-Imlauer.pdf";
+
+const FORMSPREE_ENDPOINT = "";
+const WEB3FORMS_ACCESS_KEY = "";
+---
+
+<section
+    id="contacto"
+    aria-labelledby="contact-heading"
+    class="scroll-mt-16 w-full border-b border-[var(--border-strong)]"
+>
+    <!-- Encabezado estructural 04 -->
+    <div
+        class="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--border-strong)] bg-[var(--bg-surface)]"
+    >
+        <div
+            class="lg:col-span-2 px-6 sm:px-8 py-5 lg:py-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] flex items-center justify-between lg:justify-center bg-[var(--bg-elevated)]/70"
+        >
+            <span
+                class="font-display font-bold text-3xl sm:text-5xl tracking-[-0.04em] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]"
+            >
+                04
+            </span>
+            <span
+                class="lg:hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-muted)]"
+            >
+                // CONTACTO
+            </span>
+        </div>
+
+        <div
+            class="lg:col-span-10 px-6 sm:px-10 py-6 lg:py-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+        >
+            <div>
+                <span
+                    class="hidden lg:block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--fg-muted)] mb-1.5"
+                >
+                    POSADAS, MISIONES (ARGENTINA) // REMOTO & PRESENCIAL
+                </span>
+                <h2
+                    id="contact-heading"
+                    class="font-display font-bold text-2xl sm:text-4xl tracking-[-0.03em] uppercase text-[var(--fg-primary)]"
+                >
+                    Contacto Directo
+                </h2>
+            </div>
+
+            <div
+                class="inline-flex items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 self-start sm:self-auto"
+            >
+                <span
+                    class="w-2 h-2 bg-[var(--accent-cobalt)] dark:bg-[var(--accent-cyan)] animate-pulse"
+                ></span>
+                <span
+                    class="font-mono text-xs text-[var(--fg-primary)] font-semibold"
+                >
+                    DISPONIBILIDAD INMEDIATA
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grilla asimétrica: 5 columnas Canales Directos / 7 columnas Formulario -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <!-- Columna izquierda: Información directa + Copiar Email -->
+        <div
+            class="lg:col-span-5 flex flex-col justify-between bg-[var(--bg-surface)] border-b lg:border-b-0 lg:border-r border-[var(--border-strong)] p-6 sm:p-10"
+        >
+            <div>
+                <span
+                    class="inline-block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] mb-4"
+                >
+                    // INICIAR CONVERSACIÓN
+                </span>
+
+                <h3
+                    class="font-display font-bold text-2xl sm:text-3xl tracking-[-0.03em] text-[var(--fg-primary)] leading-[1.15] mb-4"
+                >
+                    ¿Buscas sumar un desarrollador comprometido a tu equipo o
+                    crear un sistema a medida?
+                </h3>
+
+                <p
+                    class="text-sm sm:text-base text-[var(--fg-secondary)] leading-relaxed mb-8"
+                >
+                    Disponible a tiempo completo desde Posadas, Misiones (tanto
+                    modalidad remota como presencial). Respondo rápido por
+                    correo, LinkedIn o WhatsApp.
+                </p>
+
+                <!-- Bloque para copiar correo en un clic -->
+                <div class="mb-8">
+                    <span
+                        class="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--fg-muted)] mb-2"
+                    >
+                        CORREO ELECTRÓNICO DIRECTO
+                    </span>
+                    <div
+                        class="flex items-stretch border border-[var(--border-strong)] bg-[var(--bg-elevated)]"
+                    >
+                        <span
+                            id="email-display"
+                            class="flex-1 px-3.5 py-3 font-mono text-xs sm:text-sm text-[var(--fg-primary)] truncate select-all"
+                        >
+                            {CONTACT_EMAIL}
+                        </span>
+                        <button
+                            id="copy-email-btn"
+                            type="button"
+                            data-email={CONTACT_EMAIL}
+                            class="px-4 font-mono text-xs font-bold uppercase tracking-wider bg-[var(--accent-cobalt)] text-white border-l border-[var(--border-strong)] hover:bg-[var(--accent-cobalt-hover)] transition-colors cursor-pointer shrink-0"
+                        >
+                            COPIAR
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de enlaces directos reales -->
+            <div
+                class="border-t border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]"
+            >
+                <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between py-3.5 font-mono text-xs uppercase tracking-wider text-[var(--fg-primary)] hover:text-[var(--accent-cobalt)] dark:hover:text-[var(--accent-cyan)] transition-colors"
+                >
+                    <span class="font-bold">01 // LinkedIn (/in/imlauerpablo)</span>
+                    <span
+                        class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    >
+                        CONECTAR ↗
+                    </span>
+                </a>
+
+                <a
+                    href={GITHUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between py-3.5 font-mono text-xs uppercase tracking-wider text-[var(--fg-primary)] hover:text-[var(--accent-cobalt)] dark:hover:text-[var(--accent-cyan)] transition-colors"
+                >
+                    <span class="font-bold">02 // GitHub (@RionakAsume)</span>
+                    <span
+                        class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    >
+                        ABRIR ↗
+                    </span>
+                </a>
+
+                <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between py-3.5 font-mono text-xs uppercase tracking-wider text-[var(--fg-primary)] hover:text-[var(--accent-cobalt)] dark:hover:text-[var(--accent-cyan)] transition-colors"
+                >
+                    <span class="font-bold">
+                        03 // WhatsApp ({PHONE_DISPLAY})
+                    </span>
+                    <span
+                        class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    >
+                        ESCRIBIR ↗
+                    </span>
+                </a>
+
+                <a
+                    href={CV_URL}
+                    download="CV-Pablo-Imlauer.pdf"
+                    class="group flex items-center justify-between py-3.5 font-mono text-xs uppercase tracking-wider text-[var(--fg-primary)] hover:text-[var(--accent-cobalt)] dark:hover:text-[var(--accent-cyan)] transition-colors"
+                >
+                    <span class="font-bold">04 // Currículum Vitae (PDF)</span>
+                    <span
+                        class="text-[var(--fg-muted)] group-hover:text-current transition-colors"
+                    >
+                        DESCARGAR ↓
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Columna derecha: Formulario de Contacto Brutalista -->
+        <div
+            class="lg:col-span-7 bg-[var(--bg-base)]/75 p-6 sm:p-10 flex flex-col justify-center"
+        >
+            <form
+                id="portfolio-contact-form"
+                data-formspree={FORMSPREE_ENDPOINT}
+                data-web3forms={WEB3FORMS_ACCESS_KEY}
+                data-fallback-email={CONTACT_EMAIL}
+                class="space-y-5 bg-[var(--bg-surface)] border border-[var(--border-strong)] p-6 sm:p-8 shadow-[6px_6px_0px_rgba(7,11,20,0.12)] dark:shadow-[6px_6px_0px_rgba(0,229,255,0.12)]"
+            >
+                <div
+                    class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4"
+                >
+                    <span
+                        class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--fg-primary)]"
+                    >
+                        FORMULARIO DE MENSAJE
+                    </span>
+                    <span
+                        class="font-mono text-[10px] uppercase tracking-widest text-[var(--fg-muted)]"
+                    >
+                        CAMPOS REQUERIDOS [*]
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label
+                            for="contact-name"
+                            class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--fg-secondary)] mb-2"
+                        >
+                            Nombre / Empresa *
+                        </label>
+                        <input
+                            id="contact-name"
+                            name="name"
+                            type="text"
+                            required
+                            placeholder="Tu nombre o empresa"
+                            class="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-elevated)]/60 border border-[var(--border-subtle)] focus:border-[var(--accent-cobalt)] dark:focus:border-[var(--accent-cyan)] text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)]/70 outline-none transition-colors"
+                        />
+                    </div>
+
+                    <div>
+                        <label
+                            for="contact-email"
+                            class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--fg-secondary)] mb-2"
+                        >
+                            Tu Email *
+                        </label>
+                        <input
+                            id="contact-email"
+                            name="email"
+                            type="email"
+                            required
+                            placeholder="nombre@empresa.com"
+                            class="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-elevated)]/60 border border-[var(--border-subtle)] focus:border-[var(--accent-cobalt)] dark:focus:border-[var(--accent-cyan)] text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)]/70 outline-none transition-colors"
+                        />
+                    </div>
+                </div>
+
+                <div>
+                    <span
+                        class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--fg-secondary)] mb-2"
+                    >
+                        Motivo de contacto
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        {
+                            [
+                                "Propuesta Laboral",
+                                "Proyecto a Medida",
+                                "Consulta General",
+                            ].map((topic, idx) => (
+                                <label class="cursor-pointer">
+                                    <input
+                                        type="radio"
+                                        name="subject"
+                                        value={topic}
+                                        checked={idx === 0}
+                                        class="peer sr-only"
+                                    />
+                                    <span class="block text-center px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/50 text-[var(--fg-secondary)] peer-checked:border-[var(--border-strong)] dark:peer-checked:border-[var(--accent-cyan)] peer-checked:bg-[var(--accent-cobalt)] peer-checked:text-white transition-all">
+                                        {topic}
+                                    </span>
+                                </label>
+                            ))
+                        }
+                    </div>
+                </div>
+
+                <div>
+                    <label
+                        for="contact-message"
+                        class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--fg-secondary)] mb-2"
+                    >
+                        Mensaje *
+                    </label>
+                    <textarea
+                        id="contact-message"
+                        name="message"
+                        rows="4"
+                        required
+                        placeholder="Cuéntame sobre la búsqueda laboral o el proyecto..."
+                        class="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-elevated)]/60 border border-[var(--border-subtle)] focus:border-[var(--accent-cobalt)] dark:focus:border-[var(--accent-cyan)] text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)]/70 outline-none transition-colors resize-y"
+                    ></textarea>
+                </div>
+
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2"
+                >
+                    <p
+                        id="contact-form-feedback"
+                        class="font-mono text-xs text-[var(--fg-muted)]"
+                    >
+                        Listo para enviar.
+                    </p>
+
+                    <button
+                        id="contact-submit-btn"
+                        type="submit"
+                        class="btn-brutal-primary shrink-0"
+                    >
+                        <span>Enviar Mensaje</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Pie de página estructural definitivo -->
+<footer
+    class="bg-[var(--bg-surface)] px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[var(--fg-muted)]"
+>
+    <div class="flex flex-wrap items-center gap-2.5">
+        <span
+            class="w-2 h-2 bg-[var(--accent-cobalt)] dark:bg-[var(--accent-cyan)]"
+        ></span>
+        <span
+            class="uppercase tracking-wider text-[var(--fg-primary)] font-bold"
+        >
+            Pablo Imlauer
+        </span>
+        <span>// Posadas, Misiones · Desarrollador Full Stack</span>
+    </div>
+
+    <div class="flex items-center gap-6">
+        <span>ASTRO · TAILWIND · THREE.JS</span>
+        <a
+            href="#"
+            class="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--fg-primary)] uppercase font-bold transition-colors"
+        >
+            ↑ INICIO
+        </a>
+    </div>
+</footer>
+
+<script>
+    const copyBtn = document.getElementById(
+        "copy-email-btn"
+    ) as HTMLButtonElement | null;
+
+    if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+            const email = copyBtn.dataset.email || "";
+            try {
+                await navigator.clipboard.writeText(email);
+                const prev = copyBtn.textContent;
+                copyBtn.textContent = "¡COPIADO! ✓";
+                setTimeout(() => {
+                    copyBtn.textContent = prev || "COPIAR";
+                }, 2200);
+            } catch {
+                window.location.href = `mailto:${email}`;
+            }
+        });
+    }
+
+    const form = document.getElementById(
+        "portfolio-contact-form"
+    ) as HTMLFormElement | null;
+    const feedback = document.getElementById("contact-form-feedback");
+    const submitBtn = document.getElementById(
+        "contact-submit-btn"
+    ) as HTMLButtonElement | null;
+
+    if (form) {
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const data = new FormData(form);
+            const name = String(data.get("name") || "").trim();
+            const email = String(data.get("email") || "").trim();
+            const subject = String(
+                data.get("subject") || "Contacto desde Porfolio"
+            ).trim();
+            const message = String(data.get("message") || "").trim();
+
+            const formspreeUrl = form.dataset.formspree || "";
+            const web3Key = form.dataset.web3forms || "";
+            const fallbackEmail = form.dataset.fallbackEmail || "";
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (feedback) {
+                feedback.textContent = "PROCESANDO ENVÍO...";
+            }
+
+            try {
+                if (formspreeUrl) {
+                    const res = await fetch(formspreeUrl, {
+                        method: "POST",
+                        headers: { Accept: "application/json" },
+                        body: data,
+                    });
+                    if (!res.ok) throw new Error("Error Formspree");
+                    form.reset();
+                    if (feedback) {
+                        feedback.textContent =
+                            "✓ MENSAJE ENVIADO CORRECTAMENTE.";
+                    }
+                } else if (web3Key) {
+                    const payload = {
+                        access_key: web3Key,
+                        name,
+                        email,
+                        subject: `[Porfolio] ${subject} — ${name}`,
+                        message,
+                    };
+                    const res = await fetch(
+                        "https://api.web3forms.com/submit",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Accept: "application/json",
+                            },
+                            body: JSON.stringify(payload),
+                        }
+                    );
+                    if (!res.ok) throw new Error("Error Web3Forms");
+                    form.reset();
+                    if (feedback) {
+                        feedback.textContent =
+                            "✓ MENSAJE ENVIADO CORRECTAMENTE.";
+                    }
+                } else {
+                    const mailSubject = encodeURIComponent(
+                        `[${subject}] Contacto de ${name}`
+                    );
+                    const mailBody = encodeURIComponent(
+                        `Nombre: ${name}\nEmail: ${email}\nMotivo: ${subject}\n\nMensaje:\n${message}`
+                    );
+                    window.location.href = `mailto:${fallbackEmail}?subject=${mailSubject}&body=${mailBody}`;
+                    if (feedback) {
+                        feedback.textContent =
+                            "✓ ABRIENDO TU CLIENTE DE CORREO CON EL MENSAJE LISTO.";
+                    }
+                }
+            } catch {
+                if (feedback) {
+                    feedback.textContent =
+                        "⚠ ERROR AL ENVIAR. USA EL BOTÓN 'COPIAR' EN TU EMAIL DIRECTO.";
+                }
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+</script>

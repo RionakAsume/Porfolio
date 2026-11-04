@@ -1,12 +1,22 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/header.astro';
-import Hero from '../components/Hero.astro';
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/header.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import Experience from "../components/Experience.astro";
+import Contact from "../components/Contact.astro";
 ---
 
-<Layout title="Pablo Imlauer - Full Stack Developer">
+<Layout title="Pablo Imlauer — Desarrollador de Software Full Stack">
     <Header />
-    <main class="pt-24">
+
+    <main class="flex-1 flex flex-col">
         <Hero />
+        <About />
+        <Projects />
+        <Experience />
     </main>
+
+    <Contact />
 </Layout>

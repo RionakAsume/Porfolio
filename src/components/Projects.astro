@@ -1,0 +1,1064 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+
+// ============================================================================
+// CONFIGURACIÓN DE PROYECTOS REALES — PABLO IMLAUER
+// Astro detecta automáticamente si cada captura existe en `public/proyectos/`.
+// Cuando guardes `worksing-1.png`, `worksing-2.png`, etc. en `public/proyectos/`,
+// WorkSing activará su galería real automáticamente con navegación por flechas.
+// ============================================================================
+
+interface FlowNode {
+    code: string;
+    title: string;
+    detail: string;
+}
+
+interface RawScreenshot {
+    src: string;
+    shortLabel: string;
+    caption: string;
+}
+
+interface MainProject {
+    id: string;
+    num: string;
+    status: string;
+    statusTone: "active" | "production" | "delivered";
+    title: string;
+    subtitle: string;
+    problem: string;
+    solution: string;
+    highlights: string[];
+    stack: string[];
+    repoUrl?: string;
+    repoLabel: string;
+    architectureTitle: string;
+    flow: FlowNode[];
+    screenshots?: RawScreenshot[];
+}
+
+const rawProjects: MainProject[] = [
+    {
+        id: "pos-despensa-fatima",
+        num: "02.1",
+        status: "EN USO COMERCIAL REAL · DESPENSA FÁTIMA",
+        statusTone: "production",
+        title: "Sistema POS Ultraligero & Analítica de Ventas",
+        subtitle: "Java + SQLite optimizado para hardware de muy bajos recursos",
+        problem:
+            "El comercio necesitaba digitalizar cobros con lector de barras, stock y reportes, pero la PC del mostrador tenía muy bajos recursos: cualquier software pesado o motor de base de datos externo se colgaría en plena atención.",
+        solution:
+            "Sistema de escritorio 100% en Java con SQLite embebido, diseñado para consumo mínimo de memoria, cero cuelgues y velocidad máxima en caja mediante escáner EAN y atajos directos (F5 Cobrar, F6 Venta Externa).",
+        highlights: [
+            "Línea de caja ultrarrápida por lector de código de barras con edición al vuelo y cobro inmediato",
+            "Catálogo e inventario con búsqueda por nombre/código, filtro por categorías, actualización ágil de precios y exportación",
+            "Módulo de Reportes con KPIs (Ventas de Hoy, Semana y Mes) y gráficos comparativos por día, mes y año",
+        ],
+        stack: [
+            "Java",
+            "SQLite",
+            "Lector Código de Barras",
+            "Gráficos Estadísticos",
+            "Optimización Bajo Consumo",
+        ],
+        repoLabel: "SOFTWARE EN PRODUCCIÓN LOCAL",
+        architectureTitle: "ARQUITECTURA EMBEBIDA DE ALTO RENDIMIENTO (JAVA + SQLITE)",
+        flow: [
+            {
+                code: "CAJA",
+                title: "Venta por Escáner",
+                detail: "Lectura EAN inmediata, cálculo de subtotales, edición (+) y venta externa",
+            },
+            {
+                code: "CATÁLOGO",
+                title: "Inventario & Precios",
+                detail: "Alta/baja, filtro por rubros, recálculo rápido y descarga de listado",
+            },
+            {
+                code: "MOTOR DB",
+                title: "SQLite Embebido",
+                detail: "Persistencia transaccional local sin procesos pesados en segundo plano",
+            },
+            {
+                code: "ANALÍTICA",
+                title: "KPIs & Gráficos",
+                detail: "Métricas del día, semana y mes con desglose gráfico diario/mensual/anual",
+            },
+        ],
+        screenshots: [
+            {
+                src: "/proyectos/pos-despensa-1.png",
+                shortLabel: "01 · Venta & Caja",
+                caption:
+                    "Módulo de Venta (Despensa Fátima): lectura por código de barras, cálculo automático de totales y acciones rápidas de caja",
+            },
+            {
+                src: "/proyectos/pos-despensa-2.png",
+                shortLabel: "02 · Inventario",
+                caption:
+                    "Módulo de Inventario: búsqueda instantánea, filtro por categorías, actualización rápida de precios y exportación",
+            },
+            {
+                src: "/proyectos/pos-despensa-3.png",
+                shortLabel: "03 · Reportes",
+                caption:
+                    "Módulo de Reportes: tarjetas KPI de ingresos (Hoy / Semana / Mes) y gráfico detallado de evolución de ventas",
+            },
+        ],
+    },
+    {
+        id: "worksing-carteleria",
+        num: "02.2",
+        status: "PRÁCTICA PROFESIONALIZANTE · EMPRESA DE CARTELERÍA",
+        statusTone: "delivered",
+        title: "WorkSing — Gestor Operativo Administración ↔ Taller",
+        subtitle: "Sistema Web + Tablet para coordinación operativa entre oficina y planta",
+        problem:
+            "En una empresa de cartelería existía desconexión diaria entre el sector administrativo que registraba los pedidos y el personal del taller encargado de producirlos, perdiendo trazabilidad de indicaciones y estados.",
+        solution:
+            "Desarrollo de WorkSing: una plataforma web desde donde administración carga tareas pendientes, especificaciones completas y asigna operarios, conectada en tiempo real con una aplicación en tablet ubicada en el taller para seguimiento y aviso de avances.",
+        highlights: [
+            "Panel web administrativo para carga de órdenes de trabajo, indicaciones técnicas y asignación de responsables",
+            "Aplicación en tablet dispuesta en planta para que cada operario consulte sus tareas asignadas de forma directa",
+            "Notificaciones automáticas hacia administración cuando una tarea en taller es pausada o finalizada",
+        ],
+        stack: [
+            "Aplicación Web",
+            "Interfaz Tablet",
+            "API REST",
+            "Notificaciones de Estado",
+            "Base de Datos SQL",
+        ],
+        repoLabel: "PROYECTO WORKSING · PRÁCTICA FINAL",
+        architectureTitle: "SINCRONIZACIÓN OPERATIVA OFICINA ADMINISTRATIVA ↔ TALLER",
+        flow: [
+            {
+                code: "OFICINA",
+                title: "Web Administración",
+                detail: "Creación de tareas pendientes, especificaciones técnicas y asignación",
+            },
+            {
+                code: "PLANTA",
+                title: "Tablet en Taller",
+                detail: "Ingreso ágil de cada operario para visualizar sus órdenes activas",
+            },
+            {
+                code: "EJECUCIÓN",
+                title: "Seguimiento de Orden",
+                detail: "Consulta centralizada de medidas, materiales e indicaciones del trabajo",
+            },
+            {
+                code: "FEEDBACK",
+                title: "Aviso a Oficina",
+                detail: "Notificación inmediata a administración al pausar o completar la tarea",
+            },
+        ],
+        screenshots: [
+            {
+                src: "/proyectos/worksing-1.png",
+                shortLabel: "01 · Admin Web",
+                caption:
+                    "WorkSing — Panel administrativo de carga, indicaciones y asignación de órdenes",
+            },
+            {
+                src: "/proyectos/worksing-2.png",
+                shortLabel: "02 · Vista Taller",
+                caption:
+                    "WorkSing — Interfaz operativa en tablet para gestión de tareas en planta",
+            },
+        ],
+    },
+    {
+        id: "invitaciones-saas",
+        num: "02.3",
+        status: "EN DESARROLLO ACTIVO · PRODUCTO SAAS",
+        statusTone: "active",
+        title: "Plataforma de Invitaciones Virtuales Editables",
+        subtitle: "Personalización de demos, cobro por servicio e integraciones en la nube",
+        problem:
+            "Armar invitaciones digitales a pedido de forma manual frena la escalabilidad y obliga a resolver por separado el cobro, la galería de fotos, el mapa y la lista de confirmados.",
+        solution:
+            "Plataforma web autogestionable donde los usuarios eligen diseños demo, se registran para editarlos y abonan mediante pasarela de pago según el servicio seleccionado, integrando almacenamiento cloud y herramientas de gestión del evento.",
+        highlights: [
+            "Selección de diseños demo, registro de cuenta, edición personalizada y checkout dinámico por pasarela de pago",
+            "Almacenamiento de imágenes del evento en la nube de Cloudflare para carga rápida desde dispositivos móviles",
+            "Confirmación de invitados conectada a Excel, recordatorios en Google Calendar y mapa interactivo del sitio",
+        ],
+        stack: [
+            "Cloudflare Storage",
+            "Pasarela de Pago",
+            "Google Calendar",
+            "Integración Excel",
+            "Mapa Interactivo",
+            "Full Stack Web",
+        ],
+        repoLabel: "SAAS EN CONSTRUCCIÓN",
+        architectureTitle: "ARQUITECTURA DE SERVICIOS E INTEGRACIONES CLOUD",
+        flow: [
+            {
+                code: "EDITOR",
+                title: "Demos & Cuentas",
+                detail: "Registro de clientes y edición sobre plantillas prediseñadas",
+            },
+            {
+                code: "PAGOS",
+                title: "Cobro por Servicio",
+                detail: "Monto automático vía pasarela según el paquete elegido",
+            },
+            {
+                code: "CLOUD",
+                title: "Cloudflare Cloud",
+                detail: "Alojamiento optimizado de fotografías de cada evento",
+            },
+            {
+                code: "EVENTO",
+                title: "Excel · Calendar · Mapa",
+                detail: "RSVP en planilla, recordatorio de agenda y ubicación interactiva",
+            },
+        ],
+    },
+];
+
+// Detección automática en build de capturas existentes en /public
+const publicDir = path.join(process.cwd(), "public");
+const mainProjects = rawProjects.map((proj) => {
+    const resolvedShots = (proj.screenshots ?? []).map((s) => {
+        const cleanRel = s.src.replace(/^\//, "");
+        const exists = fs.existsSync(path.join(publicDir, cleanRel));
+        return { ...s, exists, placeholderHint: `public/${cleanRel}` };
+    });
+    const existingShots = resolvedShots.filter((s) => s.exists);
+    const hasRealFiles = existingShots.length > 0;
+    return {
+        ...proj,
+        resolvedShots,
+        existingShots,
+        hasAnySlot: resolvedShots.length > 0,
+        defaultTab: hasRealFiles ? ("shots" as const) : ("arch" as const),
+    };
+});
+
+const secondaryModules = [
+    {
+        code: "02.4 // AUTOMATIZACIÓN BACKEND",
+        badge: "INOVAEXPRESS · PHP",
+        title: "Lector y Extractor de PDF para Carga de Datos",
+        description:
+            "Módulo desarrollado en PHP durante mi etapa como desarrollador backend en InovaExpress para procesar documentos PDF, extraer datos estructurados y agilizar la carga interna de registros reduciendo errores manuales.",
+        tags: ["PHP", "Parsing PDF", "Extracción de Datos", "Optimización Backend"],
+    },
+    {
+        code: "02.5 // LABORATORIO TÉCNICO",
+        badge: "EXPLORACIÓN · HEADLESS COMMERCE",
+        title: "Arquitectura E-commerce Headless con MedusaJS",
+        description:
+            "Investigación práctica de comercio electrónico desacoplado sobre MedusaJS para dominar catálogos, carritos y flujos de órdenes vía API frente a soluciones monolíticas tradicionales.",
+        tags: ["MedusaJS", "Node.js", "Headless Commerce", "REST API"],
+    },
+];
+---
+
+<section
+    id="proyectos"
+    aria-labelledby="projects-heading"
+    class="scroll-mt-16 w-full border-b border-[var(--border-strong)]"
+>
+    <!-- Encabezado estructural 02 -->
+    <div
+        class="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--border-strong)] bg-[var(--bg-surface)]"
+    >
+        <div
+            class="lg:col-span-2 px-6 sm:px-8 py-5 lg:py-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] flex items-center justify-between lg:justify-center bg-[var(--bg-elevated)]/70"
+        >
+            <span
+                class="font-display font-bold text-3xl sm:text-5xl tracking-[-0.04em] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]"
+            >
+                02
+            </span>
+            <span
+                class="lg:hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-muted)]"
+            >
+                // CASOS DE INGENIERÍA
+            </span>
+        </div>
+
+        <div
+            class="lg:col-span-10 px-6 sm:px-10 py-6 lg:py-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+        >
+            <div>
+                <span
+                    class="hidden lg:block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--fg-muted)] mb-1.5"
+                >
+                    PROBLEMAS REALES RESUELTOS // ARQUITECTURA APLICADA
+                </span>
+                <h2
+                    id="projects-heading"
+                    class="font-display font-bold text-2xl sm:text-4xl tracking-[-0.03em] uppercase text-[var(--fg-primary)]"
+                >
+                    Proyectos & Sistemas Construidos
+                </h2>
+            </div>
+
+            <span
+                class="font-mono text-xs text-[var(--fg-secondary)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 self-start sm:self-auto"
+            >
+                03 SISTEMAS PRINCIPALES + 02 MÓDULOS
+            </span>
+        </div>
+    </div>
+
+    <!-- Lista de los 3 Casos Principales -->
+    <div class="divide-y divide-[var(--border-strong)]">
+        {
+            mainProjects.map((project) => {
+                const startOnShots = project.defaultTab === "shots";
+                const galleryJson = JSON.stringify(
+                    project.existingShots.map((s) => ({
+                        src: s.src,
+                        caption: s.caption,
+                    }))
+                );
+
+                return (
+                    <article
+                        data-project-card={project.id}
+                        data-gallery={galleryJson}
+                        class="grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[var(--bg-surface)]"
+                    >
+                        <!-- Columna izquierda: Problema, Solución y Stack -->
+                        <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)]">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                    <span class="font-mono text-xs font-bold text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]">
+                                        [{project.num}]
+                                    </span>
+
+                                    <span
+                                        class:list={[
+                                            "inline-flex items-center gap-2 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider border",
+                                            project.statusTone === "active" &&
+                                                "border-[var(--accent-cobalt)] dark:border-[var(--accent-cyan)] bg-[var(--accent-cobalt)]/10 dark:bg-[var(--accent-cyan)]/10 text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]",
+                                            project.statusTone ===
+                                                "production" &&
+                                                "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--fg-primary)]",
+                                            project.statusTone ===
+                                                "delivered" &&
+                                                "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)]",
+                                        ]}
+                                    >
+                                        {project.statusTone === "active" && (
+                                            <span class="w-1.5 h-1.5 bg-current animate-pulse" />
+                                        )}
+                                        {project.status}
+                                    </span>
+                                </div>
+
+                                <h3 class="font-display font-bold text-2xl sm:text-3xl tracking-[-0.03em] text-[var(--fg-primary)] leading-[1.12]">
+                                    {project.title}
+                                </h3>
+                                <p class="font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)] mt-2 mb-6">
+                                    // {project.subtitle}
+                                </p>
+
+                                <div class="space-y-4 text-sm sm:text-[15px] leading-relaxed">
+                                    <div class="pl-4 border-l-2 border-[var(--border-subtle)]">
+                                        <span class="block font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--fg-muted)] mb-1">
+                                            PROBLEMÁTICA REAL
+                                        </span>
+                                        <p class="text-[var(--fg-secondary)]">
+                                            {project.problem}
+                                        </p>
+                                    </div>
+
+                                    <div class="pl-4 border-l-2 border-[var(--accent-cobalt)] dark:border-[var(--accent-cyan)]">
+                                        <span class="block font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] mb-1">
+                                            SOLUCIÓN DESARROLLADA
+                                        </span>
+                                        <p class="text-[var(--fg-primary)]">
+                                            {project.solution}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <ul class="mt-6 space-y-2">
+                                    {project.highlights.map((item) => (
+                                        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--fg-secondary)]">
+                                            <span class="font-mono font-bold text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] mt-0.5">
+                                                +
+                                            </span>
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div class="mt-8 pt-5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    {project.stack.map((tech) => (
+                                        <span class="px-2.5 py-1 font-mono text-[11px] font-medium bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--fg-primary)]">
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)]">
+                                    [{project.repoLabel}]
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Columna derecha: Visor Dual (Capturas Interactivas / Esquema de Arquitectura) -->
+                        <div class="lg:col-span-6 flex flex-col bg-[var(--bg-base)]/80 relative">
+                            <div class="flex items-center justify-between px-5 sm:px-7 py-3 bg-[var(--bg-elevated)]/90 border-b border-[var(--border-subtle)] gap-2">
+                                {project.hasAnySlot ? (
+                                    <div
+                                        class="flex items-center gap-1.5"
+                                        role="tablist"
+                                    >
+                                        {startOnShots ? (
+                                            <>
+                                                <button
+                                                    type="button"
+                                                    data-view-tab="shots"
+                                                    aria-selected="true"
+                                                    class="proj-tab-btn px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border border-[var(--border-strong)] dark:border-[var(--accent-cyan)] bg-[var(--accent-cobalt)] text-white cursor-pointer transition-colors"
+                                                >
+                                                    Capturas Reales [
+                                                    {
+                                                        project.resolvedShots
+                                                            .length
+                                                    }
+                                                    ]
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    data-view-tab="arch"
+                                                    aria-selected="false"
+                                                    class="proj-tab-btn px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+                                                >
+                                                    Arquitectura
+                                                </button>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <button
+                                                    type="button"
+                                                    data-view-tab="arch"
+                                                    aria-selected="true"
+                                                    class="proj-tab-btn px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border border-[var(--border-strong)] dark:border-[var(--accent-cyan)] bg-[var(--accent-cobalt)] text-white cursor-pointer transition-colors"
+                                                >
+                                                    Arquitectura
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    data-view-tab="shots"
+                                                    aria-selected="false"
+                                                    class="proj-tab-btn px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+                                                >
+                                                    Capturas [
+                                                    {
+                                                        project.resolvedShots
+                                                            .length
+                                                    }
+                                                    ]
+                                                </button>
+                                            </>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <span class="px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border border-[var(--border-strong)] dark:border-[var(--accent-cyan)] bg-[var(--accent-cobalt)] text-white">
+                                        Arquitectura en Construcción
+                                    </span>
+                                )}
+
+                                <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-[var(--fg-muted)]">
+                                    MOD // {project.num}
+                                </span>
+                            </div>
+
+                            <!-- Panel de Arquitectura -->
+                            <div
+                                data-view-panel="arch"
+                                class:list={[
+                                    "flex-1 p-6 sm:p-8 flex flex-col justify-between relative",
+                                    startOnShots && "hidden",
+                                ]}
+                            >
+                                <span class="reg-cross top-3 left-3" />
+                                <span class="reg-cross top-3 right-3" />
+                                <span class="reg-cross bottom-3 left-3" />
+                                <span class="reg-cross bottom-3 right-3" />
+
+                                <div class="mb-5">
+                                    <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+                                        // {project.architectureTitle}
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-auto">
+                                    {project.flow.map((node, idx) => (
+                                        <div class="relative bg-[var(--bg-surface)] border border-[var(--border-strong)] p-4 shadow-[3px_3px_0px_rgba(7,11,20,0.12)] dark:shadow-[3px_3px_0px_rgba(0,229,255,0.12)] flex flex-col justify-between">
+                                            <div class="flex items-center justify-between gap-2 mb-2">
+                                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[var(--accent-cobalt)]/12 dark:bg-[var(--accent-cyan)]/12 text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]">
+                                                    {node.code}
+                                                </span>
+                                                <span class="font-mono text-xs font-bold text-[var(--fg-muted)]">
+                                                    0{idx + 1}
+                                                </span>
+                                            </div>
+                                            <h4 class="font-display font-bold text-base text-[var(--fg-primary)]">
+                                                {node.title}
+                                            </h4>
+                                            <p class="text-xs text-[var(--fg-secondary)] mt-1 leading-relaxed">
+                                                {node.detail}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-dashed border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)]">
+                                        {project.hasAnySlot
+                                            ? "ARQUITECTURA VERIFICADA"
+                                            : "DESARROLLO ACTIVO — MÓDULOS EN INTEGRACIÓN"}
+                                    </span>
+                                    {project.hasAnySlot && (
+                                        <button
+                                            type="button"
+                                            data-switch-to-shots
+                                            class="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] hover:underline cursor-pointer"
+                                        >
+                                            Ir a capturas de pantalla →
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+
+                            <!-- Panel de Capturas con Selector + Flechas -->
+                            {project.hasAnySlot && (
+                                <div
+                                    data-view-panel="shots"
+                                    class:list={[
+                                        "flex-1 p-5 sm:p-7 flex-col justify-between gap-4",
+                                        startOnShots ? "flex" : "hidden",
+                                    ]}
+                                >
+                                    <!-- Barra superior de mini-pestañas y flechas rápidas -->
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex flex-wrap gap-1.5">
+                                            {project.resolvedShots.map(
+                                                (shot, sIdx) => (
+                                                    <button
+                                                        type="button"
+                                                        data-shot-selector={
+                                                            sIdx
+                                                        }
+                                                        class:list={[
+                                                            "shot-select-btn px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer",
+                                                            sIdx === 0
+                                                                ? "border-[var(--border-strong)] dark:border-[var(--accent-cyan)] bg-[var(--fg-primary)] text-[var(--bg-surface)]"
+                                                                : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]",
+                                                        ]}
+                                                    >
+                                                        {shot.shortLabel}
+                                                    </button>
+                                                )
+                                            )}
+                                        </div>
+
+                                        {project.resolvedShots.length > 1 && (
+                                            <div class="flex items-center gap-1">
+                                                <button
+                                                    type="button"
+                                                    data-card-prev
+                                                    aria-label="Captura anterior"
+                                                    class="w-7 h-7 flex items-center justify-center font-mono text-xs font-bold border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--fg-primary)] hover:border-[var(--border-strong)] dark:hover:border-[var(--accent-cyan)] cursor-pointer transition-colors"
+                                                >
+                                                    ←
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    data-card-next
+                                                    aria-label="Captura siguiente"
+                                                    class="w-7 h-7 flex items-center justify-center font-mono text-xs font-bold border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--fg-primary)] hover:border-[var(--border-strong)] dark:hover:border-[var(--accent-cyan)] cursor-pointer transition-colors"
+                                                >
+                                                    →
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <!-- Escenario de la captura activa -->
+                                    <div class="my-auto">
+                                        {project.resolvedShots.map(
+                                            (shot, sIdx) => {
+                                                const existingIdx =
+                                                    project.existingShots.findIndex(
+                                                        (es) =>
+                                                            es.src === shot.src
+                                                    );
+
+                                                return (
+                                                    <figure
+                                                        data-shot-slide={sIdx}
+                                                        class:list={[
+                                                            "border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[4px_4px_0px_rgba(7,11,20,0.15)] dark:shadow-[4px_4px_0px_rgba(0,229,255,0.14)] overflow-hidden",
+                                                            sIdx !== 0 &&
+                                                                "hidden",
+                                                        ]}
+                                                    >
+                                                        {shot.exists ? (
+                                                            <div class="relative aspect-[16/9] bg-[#0b0f17] flex items-center justify-center overflow-hidden group/img">
+                                                                <img
+                                                                    src={
+                                                                        shot.src
+                                                                    }
+                                                                    alt={
+                                                                        shot.caption
+                                                                    }
+                                                                    loading={
+                                                                        sIdx ===
+                                                                        0
+                                                                            ? "eager"
+                                                                            : "lazy"
+                                                                    }
+                                                                    data-gallery-index={
+                                                                        existingIdx
+                                                                    }
+                                                                    class="shot-img-ready w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover/img:scale-[1.015]"
+                                                                />
+                                                            </div>
+                                                        ) : (
+                                                            <div class="relative aspect-[16/9] bg-[var(--bg-panel)] bg-hazard-tech flex flex-col items-center justify-center p-6 text-center">
+                                                                <span class="px-2.5 py-1 mb-2 font-mono text-[10px] font-bold uppercase tracking-widest border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]">
+                                                                    PENDIENTE
+                                                                    TOMAR
+                                                                    CAPTURA
+                                                                    LOCAL
+                                                                </span>
+                                                                <p class="font-display font-semibold text-sm text-[var(--fg-primary)] max-w-sm">
+                                                                    {
+                                                                        shot.caption
+                                                                    }
+                                                                </p>
+                                                                <code class="mt-2 font-mono text-[11px] text-[var(--fg-muted)] bg-[var(--bg-surface)] px-2 py-0.5 border border-[var(--border-subtle)]">
+                                                                    {
+                                                                        shot.placeholderHint
+                                                                    }
+                                                                </code>
+                                                            </div>
+                                                        )}
+
+                                                        <figcaption class="px-4 py-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3 font-mono text-[11px] text-[var(--fg-secondary)] bg-[var(--bg-surface)]">
+                                                            <span>
+                                                                {shot.caption}
+                                                            </span>
+                                                            {shot.exists && (
+                                                                <button
+                                                                    type="button"
+                                                                    data-zoom-index={
+                                                                        existingIdx
+                                                                    }
+                                                                    class="px-2.5 py-1 border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[10px] font-bold uppercase text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] shrink-0 cursor-pointer"
+                                                                >
+                                                                    AMPLIAR ⤢
+                                                                </button>
+                                                            )}
+                                                        </figcaption>
+                                                    </figure>
+                                                );
+                                            }
+                                        )}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </article>
+                );
+            })
+        }
+    </div>
+
+    <!-- Bloque Inferior: 2 Módulos Complementarios (PHP InovaExpress + MedusaJS) -->
+    <div
+        class="border-t border-[var(--border-strong)] bg-[var(--bg-elevated)]/60"
+    >
+        <div
+            class="px-6 sm:px-10 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between"
+        >
+            <span
+                class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]"
+            >
+                // MÓDULOS ESPECÍFICOS & LABORATORIO TÉCNICO
+            </span>
+            <span
+                class="hidden sm:inline font-mono text-[11px] text-[var(--fg-muted)]"
+            >
+                AUTOMATIZACIÓN DE DATOS · EXPLORACIÓN E-COMMERCE
+            </span>
+        </div>
+
+        <div
+            class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--border-strong)] bg-[var(--bg-surface)]"
+        >
+            {
+                secondaryModules.map((mod) => (
+                    <div class="p-6 sm:p-9 flex flex-col justify-between hover:bg-[var(--bg-elevated)]/50 transition-colors">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] font-bold text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]">
+                                    [{mod.code}]
+                                </span>
+                                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)]">
+                                    {mod.badge}
+                                </span>
+                            </div>
+
+                            <h3 class="font-display font-bold text-xl tracking-[-0.02em] text-[var(--fg-primary)] mb-2.5">
+                                {mod.title}
+                            </h3>
+                            <p class="text-sm text-[var(--fg-secondary)] leading-relaxed">
+                                {mod.description}
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap gap-1.5">
+                            {mod.tags.map((tag) => (
+                                <span class="px-2 py-0.5 font-mono text-[11px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--fg-primary)]">
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+
+    <!-- Modal Lightbox Interactivo con Flechas (Teclado y Pantalla) -->
+    <div
+        id="project-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Galería ampliada de capturas"
+        class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-3 sm:p-6"
+    >
+        <div
+            class="relative max-w-6xl w-full border border-[var(--accent-cyan)] bg-[#070b14] shadow-2xl flex flex-col"
+        >
+            <!-- Barra superior del Lightbox: Contador + Epígrafe + Cerrar -->
+            <div
+                class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[#1d2b44]"
+            >
+                <div class="flex items-center gap-3 min-w-0">
+                    <span
+                        id="lightbox-counter"
+                        class="px-2 py-0.5 font-mono text-xs font-bold bg-[#1a66ff] text-white shrink-0"
+                    >
+                        01 / 01
+                    </span>
+                    <span
+                        id="lightbox-caption"
+                        class="font-mono text-xs text-slate-200 truncate"
+                    ></span>
+                </div>
+
+                <button
+                    id="lightbox-close"
+                    type="button"
+                    class="px-3 py-1 font-mono text-xs font-bold uppercase text-white border border-[#2a3f66] hover:border-[#00e5ff] hover:text-[#00e5ff] transition-colors cursor-pointer shrink-0"
+                >
+                    CERRAR [ESC]
+                </button>
+            </div>
+
+            <!-- Área central con flechas laterales superpuestas -->
+            <div
+                class="relative p-2 sm:p-4 flex items-center justify-center min-h-[50vh] max-h-[76vh] bg-[#04060b]"
+            >
+                <button
+                    id="lightbox-prev"
+                    type="button"
+                    aria-label="Imagen anterior"
+                    class="absolute left-3 sm:left-5 z-20 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center font-mono text-lg font-bold bg-[#070b14]/90 text-white border border-[#00e5ff] shadow-[3px_3px_0px_#1a66ff] hover:bg-[#1a66ff] transition-all cursor-pointer select-none"
+                >
+                    ←
+                </button>
+
+                <img
+                    id="lightbox-img"
+                    src=""
+                    alt=""
+                    class="max-h-[72vh] w-auto max-w-full object-contain select-none"
+                />
+
+                <button
+                    id="lightbox-next"
+                    type="button"
+                    aria-label="Imagen siguiente"
+                    class="absolute right-3 sm:right-5 z-20 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center font-mono text-lg font-bold bg-[#070b14]/90 text-white border border-[#00e5ff] shadow-[3px_3px_0px_#1a66ff] hover:bg-[#1a66ff] transition-all cursor-pointer select-none"
+                >
+                    →
+                </button>
+            </div>
+
+            <!-- Pie del Lightbox con pista de teclado y controles móviles -->
+            <div
+                class="px-4 sm:px-5 py-2.5 border-t border-[#1d2b44] flex items-center justify-between gap-2 font-mono text-[11px] text-slate-400"
+            >
+                <span>USA LAS FLECHAS DEL TECLADO [ ← / → ] PARA NAVEGAR</span>
+                <div class="flex items-center gap-2">
+                    <button
+                        id="lightbox-prev-footer"
+                        type="button"
+                        class="px-2.5 py-1 border border-[#2a3f66] hover:border-[#00e5ff] text-slate-200 uppercase font-bold cursor-pointer"
+                    >
+                        ← Anterior
+                    </button>
+                    <button
+                        id="lightbox-next-footer"
+                        type="button"
+                        class="px-2.5 py-1 border border-[#2a3f66] hover:border-[#00e5ff] text-slate-200 uppercase font-bold cursor-pointer"
+                    >
+                        Siguiente →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    interface GalleryShot {
+        src: string;
+        caption: string;
+    }
+
+    const projectCards = document.querySelectorAll<HTMLElement>(
+        "[data-project-card]"
+    );
+
+    const activeTabClasses = [
+        "border-[var(--border-strong)]",
+        "dark:border-[var(--accent-cyan)]",
+        "bg-[var(--accent-cobalt)]",
+        "text-white",
+    ];
+    const inactiveTabClasses = [
+        "border-[var(--border-subtle)]",
+        "bg-[var(--bg-surface)]",
+        "text-[var(--fg-secondary)]",
+    ];
+
+    const activeShotBtnClasses = [
+        "border-[var(--border-strong)]",
+        "dark:border-[var(--accent-cyan)]",
+        "bg-[var(--fg-primary)]",
+        "text-[var(--bg-surface)]",
+    ];
+    const inactiveShotBtnClasses = [
+        "border-[var(--border-subtle)]",
+        "bg-[var(--bg-surface)]",
+        "text-[var(--fg-secondary)]",
+    ];
+
+    // Estado global del Lightbox
+    const lightbox = document.getElementById("project-lightbox");
+    const lightboxImg = document.getElementById(
+        "lightbox-img"
+    ) as HTMLImageElement | null;
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxCounter = document.getElementById("lightbox-counter");
+    const lightboxClose = document.getElementById("lightbox-close");
+    const lightboxPrev = document.getElementById("lightbox-prev");
+    const lightboxNext = document.getElementById("lightbox-next");
+    const lightboxPrevFooter = document.getElementById("lightbox-prev-footer");
+    const lightboxNextFooter = document.getElementById("lightbox-next-footer");
+
+    let activeGallery: GalleryShot[] = [];
+    let activeGalleryIndex = 0;
+
+    const renderLightboxSlide = () => {
+        if (!lightbox || !lightboxImg || activeGallery.length === 0) return;
+        const current = activeGallery[activeGalleryIndex];
+        lightboxImg.src = current.src;
+        lightboxImg.alt = current.caption;
+        if (lightboxCaption) lightboxCaption.textContent = current.caption;
+        if (lightboxCounter) {
+            const cur = String(activeGalleryIndex + 1).padStart(2, "0");
+            const tot = String(activeGallery.length).padStart(2, "0");
+            lightboxCounter.textContent = `${cur} / ${tot}`;
+        }
+
+        const hasMultiple = activeGallery.length > 1;
+        lightboxPrev?.classList.toggle("hidden", !hasMultiple);
+        lightboxNext?.classList.toggle("hidden", !hasMultiple);
+        lightboxPrevFooter?.classList.toggle("hidden", !hasMultiple);
+        lightboxNextFooter?.classList.toggle("hidden", !hasMultiple);
+    };
+
+    const openGalleryLightbox = (gallery: GalleryShot[], startIndex: number) => {
+        if (!lightbox || gallery.length === 0) return;
+        activeGallery = gallery;
+        activeGalleryIndex = Math.max(
+            0,
+            Math.min(startIndex, gallery.length - 1)
+        );
+        renderLightboxSlide();
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+    };
+
+    const stepLightbox = (delta: number) => {
+        if (activeGallery.length <= 1) return;
+        activeGalleryIndex =
+            (activeGalleryIndex + delta + activeGallery.length) %
+            activeGallery.length;
+        renderLightboxSlide();
+    };
+
+    const closeLightbox = () => {
+        if (!lightbox) return;
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+    };
+
+    lightboxPrev?.addEventListener("click", () => stepLightbox(-1));
+    lightboxNext?.addEventListener("click", () => stepLightbox(1));
+    lightboxPrevFooter?.addEventListener("click", () => stepLightbox(-1));
+    lightboxNextFooter?.addEventListener("click", () => stepLightbox(1));
+    lightboxClose?.addEventListener("click", closeLightbox);
+
+    lightbox?.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+    });
+
+    window.addEventListener("keydown", (e) => {
+        if (!lightbox || lightbox.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    // Configuración por tarjeta de proyecto
+    projectCards.forEach((card) => {
+        let cardGallery: GalleryShot[] = [];
+        try {
+            cardGallery = JSON.parse(card.dataset.gallery || "[]");
+        } catch {
+            cardGallery = [];
+        }
+
+        const tabs = card.querySelectorAll<HTMLButtonElement>("[data-view-tab]");
+        const archPanel = card.querySelector<HTMLElement>(
+            '[data-view-panel="arch"]'
+        );
+        const shotsPanel = card.querySelector<HTMLElement>(
+            '[data-view-panel="shots"]'
+        );
+        const quickSwitch = card.querySelector<HTMLButtonElement>(
+            "[data-switch-to-shots]"
+        );
+
+        const setView = (mode: "arch" | "shots") => {
+            tabs.forEach((t) => {
+                const isActive = t.dataset.viewTab === mode;
+                t.setAttribute("aria-selected", String(isActive));
+                if (isActive) {
+                    t.classList.remove(...inactiveTabClasses);
+                    t.classList.add(...activeTabClasses);
+                } else {
+                    t.classList.remove(...activeTabClasses);
+                    t.classList.add(...inactiveTabClasses);
+                }
+            });
+
+            if (mode === "arch") {
+                archPanel?.classList.remove("hidden");
+                shotsPanel?.classList.add("hidden");
+                shotsPanel?.classList.remove("flex");
+            } else {
+                archPanel?.classList.add("hidden");
+                shotsPanel?.classList.remove("hidden");
+                shotsPanel?.classList.add("flex");
+            }
+        };
+
+        tabs.forEach((t) => {
+            t.addEventListener("click", () => {
+                const target =
+                    t.dataset.viewTab === "shots" ? "shots" : "arch";
+                setView(target);
+            });
+        });
+
+        quickSwitch?.addEventListener("click", () => setView("shots"));
+
+        // Selector interno de capturas + flechas en la tarjeta
+        const shotButtons = card.querySelectorAll<HTMLButtonElement>(
+            "[data-shot-selector]"
+        );
+        const shotSlides =
+            card.querySelectorAll<HTMLElement>("[data-shot-slide]");
+        const cardPrev =
+            card.querySelector<HTMLButtonElement>("[data-card-prev]");
+        const cardNext =
+            card.querySelector<HTMLButtonElement>("[data-card-next]");
+
+        let currentCardSlide = 0;
+
+        const setCardSlide = (idx: number) => {
+            if (shotSlides.length === 0) return;
+            currentCardSlide =
+                (idx + shotSlides.length) % shotSlides.length;
+
+            shotButtons.forEach((b, i) => {
+                if (i === currentCardSlide) {
+                    b.classList.remove(...inactiveShotBtnClasses);
+                    b.classList.add(...activeShotBtnClasses);
+                } else {
+                    b.classList.remove(...activeShotBtnClasses);
+                    b.classList.add(...inactiveShotBtnClasses);
+                }
+            });
+
+            shotSlides.forEach((slide, i) => {
+                slide.classList.toggle("hidden", i !== currentCardSlide);
+            });
+        };
+
+        shotButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                setCardSlide(Number(btn.dataset.shotSelector || "0"));
+            });
+        });
+
+        cardPrev?.addEventListener("click", () =>
+            setCardSlide(currentCardSlide - 1)
+        );
+        cardNext?.addEventListener("click", () =>
+            setCardSlide(currentCardSlide + 1)
+        );
+
+        // Apertura del Lightbox al hacer clic en imagen o botón AMPLIAR
+        card.querySelectorAll<HTMLElement>("[data-gallery-index]").forEach(
+            (img) => {
+                img.addEventListener("click", () => {
+                    const idx = Number(img.dataset.galleryIndex || "0");
+                    openGalleryLightbox(cardGallery, idx);
+                });
+            }
+        );
+
+        card.querySelectorAll<HTMLButtonElement>("[data-zoom-index]").forEach(
+            (btn) => {
+                btn.addEventListener("click", () => {
+                    const idx = Number(btn.dataset.zoomIndex || "0");
+                    openGalleryLightbox(cardGallery, idx);
+                });
+            }
+        );
+    });
+</script>

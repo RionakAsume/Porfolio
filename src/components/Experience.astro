@@ -1,0 +1,244 @@
+---
+interface TimelineEntry {
+    code: string;
+    period: string;
+    category:
+        | "FREELANCE & SAAS"
+        | "EXPERIENCIA BACKEND"
+        | "PRÁCTICA PROFESIONAL"
+        | "EDUCACIÓN SUPERIOR";
+    isCurrent?: boolean;
+    role: string;
+    organization: string;
+    summary: string;
+    achievements: string[];
+    tags: string[];
+}
+
+const timelineItems: TimelineEntry[] = [
+    {
+        code: "03.1",
+        period: "OCT 2025 — PRESENTE",
+        category: "FREELANCE & SAAS",
+        isCurrent: true,
+        role: "Desarrollador de Software Independiente",
+        organization: "Posadas, Misiones · Sistemas Comerciales & Producto Propio",
+        summary:
+            "Diseño, desarrollo y mantenimiento de software a medida para comercios y construcción activa de productos web autogestionables.",
+        achievements: [
+            "Creación y evolución del Sistema POS en Java + SQLite para Despensa Fátima, optimizado para equipos de bajos recursos con lector de código de barras, control de stock y reportes gráficos.",
+            "Desarrollo actual de plataforma SaaS de invitaciones virtuales editables con pasarela de pagos, almacenamiento en Cloudflare, integración con Excel, Google Calendar y mapas interactivos.",
+        ],
+        tags: [
+            "Java · SQLite",
+            "React · Astro",
+            "Cloudflare Storage",
+            "Pasarela de Pagos",
+        ],
+    },
+    {
+        code: "03.2",
+        period: "DIC 2025 — FEB 2026",
+        category: "EXPERIENCIA BACKEND",
+        role: "Desarrollador de Software Backend",
+        organization: "InovaExpress · Posadas, Misiones",
+        summary:
+            "Creación de soluciones informáticas y desarrollo web centrado en el lado del servidor, automatización documental e integridad de datos.",
+        achievements: [
+            "Desarrollo en PHP de un lector y extractor de archivos PDF para automatizar y agilizar la carga estructurada de datos internos.",
+            "Implementación de lógica de servidor y optimización de flujos operativos del sistema.",
+        ],
+        tags: [
+            "PHP · Parsing PDF",
+            "Backend",
+            "Node.js · Express / NestJS",
+            "Bases de Datos SQL",
+        ],
+    },
+    {
+        code: "03.3",
+        period: "ETAPA FINAL DE CARRERA",
+        category: "PRÁCTICA PROFESIONAL",
+        role: "Desarrollador Full Stack — Sistema WorkSing",
+        organization: "Empresa de Cartelería · Posadas, Misiones",
+        summary:
+            "Relevamiento presencial de procesos y desarrollo integral de WorkSing para resolver la coordinación operativa entre administración y el personal de taller.",
+        achievements: [
+            "Construcción de plataforma web administrativa para carga de tareas pendientes, indicaciones técnicas completas y asignación de trabajadores.",
+            "Desarrollo de aplicación en tablet dispuesta en el taller para visualización de órdenes asignadas y envío de avisos a administración al pausar o finalizar tareas.",
+        ],
+        tags: [
+            "WorkSing",
+            "Aplicación Web",
+            "Interfaz Tablet",
+            "API REST",
+            "Notificaciones",
+        ],
+    },
+    {
+        code: "03.4",
+        period: "COMPLETADO",
+        category: "EDUCACIÓN SUPERIOR",
+        role: "Técnico Superior en Desarrollo de Aplicaciones y Páginas Web",
+        organization: "Instituto Superior Espíritu Santo (ISES 0405) · Posadas, Misiones",
+        summary:
+            "Título técnico superior finalizado con enfoque práctico en arquitectura de software, aplicaciones móviles y web, modelado de datos y trabajo colaborativo.",
+        achievements: [
+            "Dominio de programación orientada a objetos, bases de datos relacionales/documentales (PostgreSQL, MySQL, MongoDB, SQLite) y flujo de trabajo con Git/Jira.",
+            "Investigación complementaria de arquitecturas modernas de comercio desacoplado con MedusaJS.",
+        ],
+        tags: [
+            "Apps Móviles & Web",
+            "POO & Arquitectura",
+            "SQL / NoSQL",
+            "Git · Jira",
+            "MedusaJS",
+        ],
+    },
+];
+---
+
+<section
+    id="experiencia"
+    aria-labelledby="experience-heading"
+    class="scroll-mt-16 w-full border-b border-[var(--border-strong)]"
+>
+    <!-- Encabezado estructural 03 -->
+    <div
+        class="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--border-strong)] bg-[var(--bg-surface)]"
+    >
+        <div
+            class="lg:col-span-2 px-6 sm:px-8 py-5 lg:py-7 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] flex items-center justify-between lg:justify-center bg-[var(--bg-elevated)]/70"
+        >
+            <span
+                class="font-display font-bold text-3xl sm:text-5xl tracking-[-0.04em] text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]"
+            >
+                03
+            </span>
+            <span
+                class="lg:hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-muted)]"
+            >
+                // TRAYECTORIA IT
+            </span>
+        </div>
+
+        <div
+            class="lg:col-span-10 px-6 sm:px-10 py-6 lg:py-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+        >
+            <div>
+                <span
+                    class="hidden lg:block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--fg-muted)] mb-1.5"
+                >
+                    RECORRIDO EN DESARROLLO DE SOFTWARE & EDUCACIÓN TÉCNICA
+                </span>
+                <h2
+                    id="experience-heading"
+                    class="font-display font-bold text-2xl sm:text-4xl tracking-[-0.03em] uppercase text-[var(--fg-primary)]"
+                >
+                    Experiencia & Formación
+                </h2>
+            </div>
+
+            <span
+                class="font-mono text-xs text-[var(--fg-secondary)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 self-start sm:self-auto"
+            >
+                POSADAS, MISIONES · DISPONIBILIDAD TOTAL
+            </span>
+        </div>
+    </div>
+
+    <!-- Línea de tiempo cronológica vertical -->
+    <div class="bg-[var(--bg-surface)] px-6 sm:px-10 lg:px-14 py-10 sm:py-14">
+        <div class="relative max-w-5xl mx-auto">
+            <!-- Riel vertical continuo -->
+            <div
+                class="absolute left-[7px] lg:left-[232px] top-2 bottom-2 w-[2px] bg-[var(--border-subtle)]"
+                aria-hidden="true"
+            >
+            </div>
+
+            <div class="space-y-10 sm:space-y-12">
+                {
+                    timelineItems.map((item) => (
+                        <div class="group relative grid grid-cols-1 lg:grid-cols-[210px_46px_1fr] items-start gap-3 lg:gap-0">
+                            <!-- Columna izquierda (Desktop): Fechas y Categoría -->
+                            <div class="pl-7 lg:pl-0 lg:pr-6 lg:text-right pt-0.5">
+                                <span class="block font-mono text-xs font-bold uppercase tracking-wider text-[var(--fg-primary)]">
+                                    {item.period}
+                                </span>
+                                <span
+                                    class:list={[
+                                        "inline-block mt-1.5 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider border",
+                                        item.isCurrent
+                                            ? "border-[var(--accent-cobalt)] dark:border-[var(--accent-cyan)] bg-[var(--accent-cobalt)] text-white"
+                                            : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)]",
+                                    ]}
+                                >
+                                    {item.category}
+                                </span>
+                            </div>
+
+                            <!-- Nodo mecánico cuadrado sobre el riel vertical -->
+                            <div
+                                class="absolute left-0 lg:static flex items-center lg:justify-center pt-1"
+                                aria-hidden="true"
+                            >
+                                <span
+                                    class:list={[
+                                        "w-4 h-4 border-2 transition-transform duration-200 group-hover:scale-125 flex items-center justify-center",
+                                        item.isCurrent
+                                            ? "border-[var(--border-strong)] dark:border-[var(--accent-cyan)] bg-[var(--accent-cobalt)] dark:bg-[var(--accent-cyan)] shadow-[0_0_12px_rgba(0,229,255,0.45)]"
+                                            : "border-[var(--border-strong)] dark:border-[var(--accent-cyan)] bg-[var(--bg-surface)] group-hover:bg-[var(--accent-cobalt)] dark:group-hover:bg-[var(--accent-cyan)]",
+                                    ]}
+                                >
+                                    {item.isCurrent && (
+                                        <span class="w-1.5 h-1.5 bg-white dark:bg-[#05070c]" />
+                                    )}
+                                </span>
+                            </div>
+
+                            <!-- Bloque derecho: Tarjeta brutalista del hito -->
+                            <div class="ml-7 lg:ml-0 border border-[var(--border-subtle)] group-hover:border-[var(--border-strong)] dark:group-hover:border-[var(--accent-cyan)] bg-[var(--bg-elevated)]/35 hover:bg-[var(--bg-elevated)]/65 p-5 sm:p-7 transition-all">
+                                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                                    <h3 class="font-display font-bold text-lg sm:text-2xl tracking-[-0.02em] text-[var(--fg-primary)]">
+                                        {item.role}
+                                    </h3>
+                                    <span class="font-mono text-xs font-bold text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)]">
+                                        [{item.code}]
+                                    </span>
+                                </div>
+
+                                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--fg-muted)] mb-4">
+                                    // {item.organization}
+                                </p>
+
+                                <p class="text-sm sm:text-[15px] text-[var(--fg-secondary)] leading-relaxed mb-4">
+                                    {item.summary}
+                                </p>
+
+                                <ul class="space-y-2 mb-5">
+                                    {item.achievements.map((ach) => (
+                                        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--fg-primary)]">
+                                            <span class="font-mono font-bold text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] mt-0.5">
+                                                ›
+                                            </span>
+                                            <span>{ach}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <div class="pt-3.5 border-t border-[var(--border-subtle)] flex flex-wrap gap-1.5">
+                                    {item.tags.map((tag) => (
+                                        <span class="px-2 py-0.5 font-mono text-[11px] bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--fg-secondary)]">
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </div>
+</section>
