@@ -7,7 +7,7 @@ Porfolio web personal desarrollado con una estética **Brutalist Aerospace Tech*
 - **Sistema de Diseño Dual (Light / Dark):** Variables CSS estructuradas para modo claro (*Anodized Titanium*) y modo oscuro (*Obsidian Aerospace*), con persistencia en `localStorage` y sincronización en vivo con la escena 3D.
 - **Cubo de Rubik 3×3×3 Interactivo (Three.js):** Escena WebGL construida a medida con geometría biselada (`RoundedBoxGeometry`), rotación orbital, giro mecánico de capas por clic, modo autónomo, mezcla (`MEZCLAR`) y resolución algorítmica (`RESOLVER ⚡`).
 - **Matriz de Stack Filtrable:** Visualización categorizada de lenguajes, frameworks, motores de bases de datos y herramientas (`Frontend`, `Backend & Ops`, `Datos`).
-- **Casos de Estudio y Lightbox Interactivo:** Fichas técnicas de arquitectura con detección automática de capturas en tiempo de compilación (`fs.existsSync` sobre `public/proyectos/`) y visor a pantalla completa con navegación por flechas (`←` / `→` y teclado).
+- **Casos de Estudio y Lightbox Interactivo:** Fichas técnicas de arquitectura con detección automática de capturas y demos en video en tiempo de compilación (`fs.existsSync` sobre `public/proyectos/`) y visor a pantalla completa con navegación por flechas (`←` / `→` y teclado).
 - **Contacto Directo Resiliente:** Copiado instantáneo de email al portapapeles, accesos directos a redes profesionales y formulario híbrido compatible con Formspree/Web3Forms o cliente de correo nativo (`mailto:`).
 
 ## Stack Tecnológico
@@ -23,10 +23,12 @@ Porfolio web personal desarrollado con una estética **Brutalist Aerospace Tech*
 porfolio-dev/
 ├── public/
 │   ├── CV-Pablo-Imlauer.pdf        # CV técnico descargable (Desarrollo de Software)
-│   └── proyectos/                  # Capturas reales detectadas automáticamente en el build
+│   └── proyectos/                  # Capturas y demos reales detectadas automáticamente en el build
 │       ├── pos-despensa-1.png
 │       ├── pos-despensa-2.png
-│       └── pos-despensa-3.png
+│       ├── pos-despensa-3.png
+│       ├── worksing-admin.mp4
+│       └── worksing-tablet.mp4
 ├── src/
 │   ├── components/
 │   │   ├── header.astro            # Navegación indexada sticky y selector de tema LED
@@ -68,7 +70,7 @@ npm run preview
 
 ## Guía de Mantenimiento
 
-- **Agregar capturas de proyectos:** Colocar las imágenes en `public/proyectos/` respetando los nombres configurados en `src/components/Projects.astro` (por ejemplo, `worksing-1.png` y `worksing-2.png`). Al compilar o recargar el servidor, la pestaña de capturas se activa automáticamente como vista principal del proyecto.
+- **Agregar capturas o videos de proyectos:** Colocar las imágenes o archivos `.mp4` en `public/proyectos/` respetando los nombres configurados en `src/components/Projects.astro`. Al compilar o recargar el servidor, la pestaña multimedia se activa automáticamente como vista principal del proyecto.
 - **Activar envío directo en el formulario de contacto:** Definir el endpoint de Formspree o Web3Forms en la constante `FORM_ACTION_ENDPOINT` dentro de `src/components/Contact.astro`. Si permanece vacío, el formulario opera automáticamente mediante `mailto:`.
 
 ## Autor
