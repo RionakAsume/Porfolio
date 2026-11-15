@@ -4,9 +4,7 @@ import path from "node:path";
 
 // ============================================================================
 // CONFIGURACIÓN DE PROYECTOS REALES — PABLO IMLAUER
-// Astro detecta automáticamente si cada captura existe en `public/proyectos/`.
-// Cuando guardes `worksing-1.png`, `worksing-2.png`, etc. en `public/proyectos/`,
-// WorkSing activará su galería real automáticamente con navegación por flechas.
+// Astro detecta automáticamente si cada captura o video existe en `public/proyectos/`.
 // ============================================================================
 
 interface FlowNode {
@@ -19,6 +17,7 @@ interface RawScreenshot {
     src: string;
     shortLabel: string;
     caption: string;
+    playbackRate?: number;
 }
 
 interface MainProject {
@@ -157,16 +156,18 @@ const rawProjects: MainProject[] = [
         ],
         screenshots: [
             {
-                src: "/proyectos/worksing-1.png",
+                src: "/proyectos/worksing-admin.mp4",
                 shortLabel: "01 · Admin Web",
                 caption:
-                    "WorkSing — Panel administrativo de carga, indicaciones y asignación de órdenes",
+                    "WorkSing — Panel web administrativo: gestión de órdenes, asignación de operarios, materiales y especialidades",
+                playbackRate: 1.5,
             },
             {
-                src: "/proyectos/worksing-2.png",
-                shortLabel: "02 · Vista Taller",
+                src: "/proyectos/worksing-tablet.mp4",
+                shortLabel: "02 · App Taller",
                 caption:
-                    "WorkSing — Interfaz operativa en tablet para gestión de tareas en planta",
+                    "WorkSing — Aplicación en tablet de taller: consulta de tareas asignadas y aviso de estados (En Proceso, Pausado, Terminado)",
+                playbackRate: 1.5,
             },
         ],
     },
@@ -221,20 +222,28 @@ const rawProjects: MainProject[] = [
     },
 ];
 
-// Detección automática en build de capturas existentes en /public
+// Detección automática en build de capturas y videos existentes en /public
 const publicDir = path.join(process.cwd(), "public");
 const mainProjects = rawProjects.map((proj) => {
     const resolvedShots = (proj.screenshots ?? []).map((s) => {
         const cleanRel = s.src.replace(/^\//, "");
         const exists = fs.existsSync(path.join(publicDir, cleanRel));
-        return { ...s, exists, placeholderHint: `public/${cleanRel}` };
+        const isVideo = /\.(mp4|webm|ogg)$/i.test(s.src);
+        return {
+            ...s,
+            exists,
+            isVideo,
+            placeholderHint: `public/${cleanRel}`,
+        };
     });
     const existingShots = resolvedShots.filter((s) => s.exists);
     const hasRealFiles = existingShots.length > 0;
+    const hasVideos = resolvedShots.some((s) => s.isVideo && s.exists);
     return {
         ...proj,
         resolvedShots,
         existingShots,
+        hasVideos,
         hasAnySlot: resolvedShots.length > 0,
         defaultTab: hasRealFiles ? ("shots" as const) : ("arch" as const),
     };
@@ -318,6 +327,8 @@ const secondaryModules = [
                     project.existingShots.map((s) => ({
                         src: s.src,
                         caption: s.caption,
+                        isVideo: s.isVideo,
+                        playbackRate: s.playbackRate ?? 1.5,
                     }))
                 );
 
@@ -425,7 +436,10 @@ const secondaryModules = [
                                                     aria-selected="true"
                                                     class="proj-tab-btn px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border border-[var(--border-strong)] dark:border-[var(--accent-cyan)] bg-[var(--accent-cobalt)] text-white cursor-pointer transition-colors"
                                                 >
-                                                    Capturas Reales [
+                                                    {project.hasVideos
+                                                        ? "Demos en Video"
+                                                        : "Capturas Reales"}{" "}
+                                                    [
                                                     {
                                                         project.resolvedShots
                                                             .length
@@ -457,7 +471,10 @@ const secondaryModules = [
                                                     aria-selected="false"
                                                     class="proj-tab-btn px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
                                                 >
-                                                    Capturas [
+                                                    {project.hasVideos
+                                                        ? "Demos en Video"
+                                                        : "Capturas"}{" "}
+                                                    [
                                                     {
                                                         project.resolvedShots
                                                             .length
@@ -530,7 +547,9 @@ const secondaryModules = [
                                             data-switch-to-shots
                                             class="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] hover:underline cursor-pointer"
                                         >
-                                            Ir a capturas de pantalla →
+                                            {project.hasVideos
+                                                ? "Ir a demos en video →"
+                                                : "Ir a capturas de pantalla →"}
                                         </button>
                                     )}
                                 </div>
@@ -611,24 +630,53 @@ const secondaryModules = [
                                                     >
                                                         {shot.exists ? (
                                                             <div class="relative aspect-[16/9] bg-[#0b0f17] flex items-center justify-center overflow-hidden group/img">
-                                                                <img
-                                                                    src={
-                                                                        shot.src
-                                                                    }
-                                                                    alt={
-                                                                        shot.caption
-                                                                    }
-                                                                    loading={
-                                                                        sIdx ===
-                                                                        0
-                                                                            ? "eager"
-                                                                            : "lazy"
-                                                                    }
-                                                                    data-gallery-index={
-                                                                        existingIdx
-                                                                    }
-                                                                    class="shot-img-ready w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover/img:scale-[1.015]"
-                                                                />
+                                                                {shot.isVideo ? (
+                                                                    <>
+                                                                        <video
+                                                                            src={
+                                                                                shot.src
+                                                                            }
+                                                                            autoplay={
+                                                                                sIdx ===
+                                                                                0
+                                                                            }
+                                                                            loop
+                                                                            muted
+                                                                            playsinline
+                                                                            preload="metadata"
+                                                                            data-playback-rate={
+                                                                                shot.playbackRate ??
+                                                                                1.5
+                                                                            }
+                                                                            data-gallery-index={
+                                                                                existingIdx
+                                                                            }
+                                                                            class="shot-video-ready w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover/img:scale-[1.01]"
+                                                                        />
+                                                                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider bg-[#070b14]/85 text-[#00e5ff] border border-[#00e5ff]/60">
+                                                                            LOOP · {shot.playbackRate ?? 1.5}x
+                                                                        </span>
+                                                                    </>
+                                                                ) : (
+                                                                    <img
+                                                                        src={
+                                                                            shot.src
+                                                                        }
+                                                                        alt={
+                                                                            shot.caption
+                                                                        }
+                                                                        loading={
+                                                                            sIdx ===
+                                                                            0
+                                                                                ? "eager"
+                                                                                : "lazy"
+                                                                        }
+                                                                        data-gallery-index={
+                                                                            existingIdx
+                                                                        }
+                                                                        class="shot-img-ready w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover/img:scale-[1.015]"
+                                                                    />
+                                                                )}
                                                             </div>
                                                         ) : (
                                                             <div class="relative aspect-[16/9] bg-[var(--bg-panel)] bg-hazard-tech flex flex-col items-center justify-center p-6 text-center">
@@ -794,6 +842,15 @@ const secondaryModules = [
                     class="max-h-[72vh] w-auto max-w-full object-contain select-none"
                 />
 
+                <video
+                    id="lightbox-video"
+                    loop
+                    muted
+                    playsinline
+                    controls
+                    class="hidden max-h-[72vh] w-auto max-w-full object-contain select-none"
+                ></video>
+
                 <button
                     id="lightbox-next"
                     type="button"
@@ -834,7 +891,25 @@ const secondaryModules = [
     interface GalleryShot {
         src: string;
         caption: string;
+        isVideo?: boolean;
+        playbackRate?: number;
     }
+
+    const applyVideoSpeed = (video: HTMLVideoElement, rate: number) => {
+        video.defaultPlaybackRate = rate;
+        video.playbackRate = rate;
+    };
+
+    document
+        .querySelectorAll<HTMLVideoElement>("video[data-playback-rate]")
+        .forEach((video) => {
+            const rate = Number(video.dataset.playbackRate || "1.5");
+            applyVideoSpeed(video, rate);
+            video.addEventListener("loadedmetadata", () =>
+                applyVideoSpeed(video, rate)
+            );
+            video.addEventListener("play", () => applyVideoSpeed(video, rate));
+        });
 
     const projectCards = document.querySelectorAll<HTMLElement>(
         "[data-project-card]"
@@ -869,6 +944,9 @@ const secondaryModules = [
     const lightboxImg = document.getElementById(
         "lightbox-img"
     ) as HTMLImageElement | null;
+    const lightboxVideo = document.getElementById(
+        "lightbox-video"
+    ) as HTMLVideoElement | null;
     const lightboxCaption = document.getElementById("lightbox-caption");
     const lightboxCounter = document.getElementById("lightbox-counter");
     const lightboxClose = document.getElementById("lightbox-close");
@@ -879,12 +957,42 @@ const secondaryModules = [
 
     let activeGallery: GalleryShot[] = [];
     let activeGalleryIndex = 0;
+    let activeLightboxRate = 1.5;
+
+    lightboxVideo?.addEventListener("loadedmetadata", () => {
+        if (lightboxVideo) applyVideoSpeed(lightboxVideo, activeLightboxRate);
+    });
+    lightboxVideo?.addEventListener("play", () => {
+        if (lightboxVideo) applyVideoSpeed(lightboxVideo, activeLightboxRate);
+    });
 
     const renderLightboxSlide = () => {
         if (!lightbox || !lightboxImg || activeGallery.length === 0) return;
         const current = activeGallery[activeGalleryIndex];
-        lightboxImg.src = current.src;
-        lightboxImg.alt = current.caption;
+        const isVideo = Boolean(current.isVideo);
+
+        if (isVideo && lightboxVideo) {
+            lightboxImg.classList.add("hidden");
+            lightboxImg.src = "";
+            lightboxVideo.classList.remove("hidden");
+            activeLightboxRate = current.playbackRate || 1.5;
+            if (lightboxVideo.getAttribute("src") !== current.src) {
+                lightboxVideo.src = current.src;
+            }
+            applyVideoSpeed(lightboxVideo, activeLightboxRate);
+            lightboxVideo.play().catch(() => {});
+        } else {
+            if (lightboxVideo) {
+                lightboxVideo.pause();
+                lightboxVideo.removeAttribute("src");
+                lightboxVideo.load();
+                lightboxVideo.classList.add("hidden");
+            }
+            lightboxImg.classList.remove("hidden");
+            lightboxImg.src = current.src;
+            lightboxImg.alt = current.caption;
+        }
+
         if (lightboxCaption) lightboxCaption.textContent = current.caption;
         if (lightboxCounter) {
             const cur = String(activeGalleryIndex + 1).padStart(2, "0");
@@ -921,6 +1029,9 @@ const secondaryModules = [
 
     const closeLightbox = () => {
         if (!lightbox) return;
+        if (lightboxVideo) {
+            lightboxVideo.pause();
+        }
         lightbox.classList.add("hidden");
         lightbox.classList.remove("flex");
     };
@@ -962,6 +1073,33 @@ const secondaryModules = [
             "[data-switch-to-shots]"
         );
 
+        // Selector interno de capturas + flechas en la tarjeta
+        const shotButtons = card.querySelectorAll<HTMLButtonElement>(
+            "[data-shot-selector]"
+        );
+        const shotSlides =
+            card.querySelectorAll<HTMLElement>("[data-shot-slide]");
+        const cardPrev =
+            card.querySelector<HTMLButtonElement>("[data-card-prev]");
+        const cardNext =
+            card.querySelector<HTMLButtonElement>("[data-card-next]");
+
+        let currentCardSlide = 0;
+
+        const syncSlideVideos = (playActive: boolean) => {
+            shotSlides.forEach((slide, i) => {
+                const video = slide.querySelector<HTMLVideoElement>("video");
+                if (!video) return;
+                const rate = Number(video.dataset.playbackRate || "1.5");
+                if (!playActive || i !== currentCardSlide) {
+                    video.pause();
+                } else {
+                    applyVideoSpeed(video, rate);
+                    video.play().catch(() => {});
+                }
+            });
+        };
+
         const setView = (mode: "arch" | "shots") => {
             tabs.forEach((t) => {
                 const isActive = t.dataset.viewTab === mode;
@@ -979,10 +1117,12 @@ const secondaryModules = [
                 archPanel?.classList.remove("hidden");
                 shotsPanel?.classList.add("hidden");
                 shotsPanel?.classList.remove("flex");
+                syncSlideVideos(false);
             } else {
                 archPanel?.classList.add("hidden");
                 shotsPanel?.classList.remove("hidden");
                 shotsPanel?.classList.add("flex");
+                syncSlideVideos(true);
             }
         };
 
@@ -995,19 +1135,6 @@ const secondaryModules = [
         });
 
         quickSwitch?.addEventListener("click", () => setView("shots"));
-
-        // Selector interno de capturas + flechas en la tarjeta
-        const shotButtons = card.querySelectorAll<HTMLButtonElement>(
-            "[data-shot-selector]"
-        );
-        const shotSlides =
-            card.querySelectorAll<HTMLElement>("[data-shot-slide]");
-        const cardPrev =
-            card.querySelector<HTMLButtonElement>("[data-card-prev]");
-        const cardNext =
-            card.querySelector<HTMLButtonElement>("[data-card-next]");
-
-        let currentCardSlide = 0;
 
         const setCardSlide = (idx: number) => {
             if (shotSlides.length === 0) return;
@@ -1027,6 +1154,8 @@ const secondaryModules = [
             shotSlides.forEach((slide, i) => {
                 slide.classList.toggle("hidden", i !== currentCardSlide);
             });
+
+            syncSlideVideos(true);
         };
 
         shotButtons.forEach((btn) => {
