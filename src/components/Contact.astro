@@ -367,7 +367,14 @@ const WEB3FORMS_ACCESS_KEY = "";
                     copyBtn.textContent = prev || "COPIAR";
                 }, 2200);
             } catch {
-                window.location.href = `mailto:${email}`;
+                const emailDisplay = document.getElementById("email-display");
+                if (emailDisplay) {
+                    const range = document.createRange();
+                    range.selectNodeContents(emailDisplay);
+                    const selection = window.getSelection();
+                    selection?.removeAllRanges();
+                    selection?.addRange(range);
+                }
             }
         });
     }
@@ -439,16 +446,47 @@ const WEB3FORMS_ACCESS_KEY = "";
                             "✓ MENSAJE ENVIADO CORRECTAMENTE.";
                     }
                 } else {
-                    const mailSubject = encodeURIComponent(
-                        `[${subject}] Contacto de ${name}`
+                    const res = await fetch(
+                        `https://formsubmit.co/ajax/${encodeURIComponent(fallbackEmail)}`,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Accept: "application/json",
+                            },
+                            body: JSON.stringify({
+                                name,
+                                email,
+                                subject: `[Porfolio] ${subject} — ${name}`,
+                                motivo: subject,
+                                message,
+                                _subject: `[Porfolio] ${subject} — ${name}`,
+                                _replyto: email,
+                                _template: "table",
+                                _captcha: "false",
+                            }),
+                        }
                     );
-                    const mailBody = encodeURIComponent(
-                        `Nombre: ${name}\nEmail: ${email}\nMotivo: ${subject}\n\nMensaje:\n${message}`
-                    );
-                    window.location.href = `mailto:${fallbackEmail}?subject=${mailSubject}&body=${mailBody}`;
-                    if (feedback) {
-                        feedback.textContent =
-                            "✓ ABRIENDO TU CLIENTE DE CORREO CON EL MENSAJE LISTO.";
+                    const result = await res.json().catch(() => ({}));
+                    const resultMsg = String(result?.message || "");
+                    if (/activat/i.test(resultMsg)) {
+                        form.reset();
+                        if (feedback) {
+                            feedback.textContent =
+                                "✓ REVISA TU GMAIL (Y SPAM) PARA CONFIRMAR LA ACTIVACIÓN DE FORMSUBMIT POR ÚNICA VEZ.";
+                        }
+                    } else if (
+                        res.ok &&
+                        result?.success !== "false" &&
+                        result?.success !== false
+                    ) {
+                        form.reset();
+                        if (feedback) {
+                            feedback.textContent =
+                                "✓ MENSAJE ENVIADO DIRECTAMENTE A TU CORREO.";
+                        }
+                    } else {
+                        throw new Error(resultMsg || "Error al enviar");
                     }
                 }
             } catch {
