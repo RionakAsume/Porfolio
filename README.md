@@ -24,9 +24,16 @@ porfolio-dev/
 ├── public/
 │   ├── CV-Pablo-Imlauer.pdf        # CV técnico descargable (Desarrollo de Software)
 │   └── proyectos/                  # Capturas y demos reales detectadas automáticamente en el build
+│       ├── invitaciones-1.png
+│       ├── invitaciones-2.png
+│       ├── invitaciones-3.png
+│       ├── invitaciones-4.png
+│       ├── invitaciones-5.png
+│       ├── invitaciones-6.png
 │       ├── pos-despensa-1.png
 │       ├── pos-despensa-2.png
 │       ├── pos-despensa-3.png
+│       ├── pos-despensa-4.png
 │       ├── worksing-admin.mp4
 │       └── worksing-tablet.mp4
 ├── src/
