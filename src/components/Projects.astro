@@ -35,6 +35,8 @@ interface MainProject {
     repoLabel: string;
     architectureTitle: string;
     flow: FlowNode[];
+    shotsTabLabel?: string;
+    shotsSwitchLabel?: string;
     screenshots?: RawScreenshot[];
 }
 
@@ -54,6 +56,7 @@ const rawProjects: MainProject[] = [
             "Línea de caja ultrarrápida por lector de código de barras con edición al vuelo y cobro inmediato",
             "Catálogo e inventario con búsqueda por nombre/código, filtro por categorías, actualización ágil de precios y exportación",
             "Módulo de Reportes con KPIs (Ventas de Hoy, Semana y Mes) y gráficos comparativos por día, mes y año",
+            "Módulo de Historial y Gestión de Ventas con filtros por período/tipo/ID, edición de ítems con recálculo automático, ocultamiento y reversión",
         ],
         stack: [
             "Java",
@@ -82,8 +85,8 @@ const rawProjects: MainProject[] = [
             },
             {
                 code: "ANALÍTICA",
-                title: "KPIs & Gráficos",
-                detail: "Métricas del día, semana y mes con desglose gráfico diario/mensual/anual",
+                title: "Historial, KPIs & Gráficos",
+                detail: "Auditoría/edición de ventas históricas, métricas del día/semana/mes y gráficos comparativos",
             },
         ],
         screenshots: [
@@ -104,6 +107,12 @@ const rawProjects: MainProject[] = [
                 shortLabel: "03 · Reportes",
                 caption:
                     "Módulo de Reportes: tarjetas KPI de ingresos (Hoy / Semana / Mes) y gráfico detallado de evolución de ventas",
+            },
+            {
+                src: "/proyectos/pos-despensa-4.png",
+                shortLabel: "04 · Historial",
+                caption:
+                    "Módulo de Historial y Gestión de Ventas: filtros por período, tipo e ID, edición de ítems con recálculo automático, ocultamiento y reversión",
             },
         ],
     },
@@ -183,9 +192,9 @@ const rawProjects: MainProject[] = [
         solution:
             "Plataforma web autogestionable donde los usuarios eligen diseños demo, se registran para editarlos y abonan mediante pasarela de pago según el servicio seleccionado, integrando almacenamiento cloud y herramientas de gestión del evento.",
         highlights: [
-            "Selección de diseños demo, registro de cuenta, edición personalizada y checkout dinámico por pasarela de pago",
-            "Almacenamiento de imágenes del evento en la nube de Cloudflare para carga rápida desde dispositivos móviles",
-            "Confirmación de invitados conectada a Excel, recordatorios en Google Calendar y mapa interactivo del sitio",
+            "Editor visual en vivo con paletas personalizables, selección tipográfica por estilo y vista previa móvil en tiempo real",
+            "Panel de gestión del evento con confirmaciones RSVP, pases por familia, menús especiales, canciones DJ, álbum en vivo con QR y exportación a Excel/CSV",
+            "Checkout modular a la carta (Mercado Pago, QR, tarjetas y USD), almacenamiento de fotos en Cloudflare, recordatorios en Google Calendar y mapa interactivo",
         ],
         stack: [
             "Cloudflare Storage",
@@ -217,6 +226,100 @@ const rawProjects: MainProject[] = [
                 code: "EVENTO",
                 title: "Excel · Calendar · Mapa",
                 detail: "RSVP en planilla, recordatorio de agenda y ubicación interactiva",
+            },
+        ],
+        shotsTabLabel: "Prototipo",
+        shotsSwitchLabel: "Ir a capturas del prototipo →",
+        screenshots: [
+            {
+                src: "/proyectos/invitaciones-1.png",
+                shortLabel: "01 · Landing",
+                caption:
+                    "Prototipo — Landing comercial con modelo modular por funciones y vista previa móvil de la invitación",
+            },
+            {
+                src: "/proyectos/invitaciones-2.png",
+                shortLabel: "02 · Panel",
+                caption:
+                    "Prototipo — Panel 'Mis Invitaciones' con gestión multi-evento, estado de módulos activos y enlace público",
+            },
+            {
+                src: "/proyectos/invitaciones-3.png",
+                shortLabel: "03 · Gestión",
+                caption:
+                    "Prototipo — Panel en tiempo real: cubiertos confirmados, menús especiales, canciones DJ, álbum con QR y exportación Excel/CSV",
+            },
+            {
+                src: "/proyectos/invitaciones-4.png",
+                shortLabel: "04 · Portada",
+                caption:
+                    "Prototipo — Pantalla interactiva de apertura que reciben los invitados antes de ingresar al evento",
+            },
+            {
+                src: "/proyectos/invitaciones-5.png",
+                shortLabel: "05 · Editor",
+                caption:
+                    "Prototipo — Editor visual en vivo con colores a medida, 20 tipografías por estilo y vista previa móvil instantánea",
+            },
+            {
+                src: "/proyectos/invitaciones-6.png",
+                shortLabel: "06 · Pagos",
+                caption:
+                    "Prototipo — Checkout modular a la carta con cálculo de pack y pasarelas (Mercado Pago, QR, tarjetas ARS y USD)",
+            },
+        ],
+    },
+    {
+        id: "app-reparto-agua",
+        num: "02.4",
+        status: "EN DESARROLLO ACTIVO · APP ANDROID + BACKEND",
+        statusTone: "active",
+        title: "App Móvil para Reparto de Agua & Control de Bidones",
+        subtitle:
+            "Android nativo offline-first con geofencing, rutas de costo $0 y backend PostGIS multi-tenant",
+        problem:
+            "Los repartidores de agua en barrios suelen gestionar clientes en cuadernos, lidiar con direcciones formales imprecisas, perder trazabilidad de bidones prestados o saldos fiados y trabajar en zonas con señal móvil inestable.",
+        solution:
+            "Aplicación nativa Android (Kotlin + Jetpack Compose + Material 3) offline-first que organiza la confirmación semanal, optimiza la ruta diaria a costo $0 y despliega automáticamente una tarjeta operativa por proximidad GPS (25–30 m) para registrar entregas, envases y cobros en 3 toques, sincronizando contra un backend multi-tenant.",
+        highlights: [
+            "Confirmación semanal previa por color (Verde/Amarillo/Gris) y alta dual de clientes: 1 toque con GPS en la calle o pin manual sobre mapa para barrios sin dirección formal",
+            "Servicio de proximidad local (FusedLocationProviderClient, radio 25–30 m) que despliega ModalBottomSheet con alertas de bidones/saldo pendiente y registro en 3 toques",
+            "MapLibre Native + OpenStreetMap y optimización de ruta en una sola consulta (OpenRouteService / OSRM), con persistencia local en Room y sincronización en segundo plano vía WorkManager",
+            "Backend multi-tenant listo para panel web y múltiples repartidores: Node.js, Express, TypeScript, Zod y PostgreSQL + PostGIS con aislamiento por repartidor_id",
+        ],
+        stack: [
+            "Kotlin",
+            "Jetpack Compose",
+            "Material 3",
+            "Room · WorkManager",
+            "MapLibre · OSM",
+            "OpenRouteService",
+            "Node.js · Express · Zod",
+            "PostgreSQL + PostGIS",
+        ],
+        repoLabel: "APP ANDROID + API MULTI-TENANT",
+        architectureTitle:
+            "ARQUITECTURA OFFLINE-FIRST, GEOFENCING & BACKEND POSTGIS",
+        flow: [
+            {
+                code: "RUTA & MAPA",
+                title: "MapLibre + Ruta $0",
+                detail: "Confirmación previa (Verde/Amarillo/Gris), alta GPS/pin y orden óptimo con OpenRouteService/OSRM",
+            },
+            {
+                code: "PROXIMIDAD",
+                title: "Geofencing 25–30 m",
+                detail: "FusedLocationProviderClient abre ModalBottomSheet con deuda, bidones y carga en 3 toques",
+            },
+            {
+                code: "OFFLINE",
+                title: "Room + WorkManager",
+                detail: "Persistencia local en SQLite dentro del teléfono y sincronización automática al recuperar señal",
+            },
+            {
+                code: "BACKEND",
+                title: "Node + PostGIS Multi-Tenant",
+                detail: "API Express + TypeScript + Zod aislada por repartidor_id lista para panel web y Play Store",
             },
         ],
     },
@@ -251,7 +354,7 @@ const mainProjects = rawProjects.map((proj) => {
 
 const secondaryModules = [
     {
-        code: "02.4 // AUTOMATIZACIÓN BACKEND",
+        code: "02.5 // AUTOMATIZACIÓN BACKEND",
         badge: "INOVAEXPRESS · PHP",
         title: "Lector y Extractor de PDF para Carga de Datos",
         description:
@@ -259,7 +362,7 @@ const secondaryModules = [
         tags: ["PHP", "Parsing PDF", "Extracción de Datos", "Optimización Backend"],
     },
     {
-        code: "02.5 // LABORATORIO TÉCNICO",
+        code: "02.6 // LABORATORIO TÉCNICO",
         badge: "EXPLORACIÓN · HEADLESS COMMERCE",
         title: "Arquitectura E-commerce Headless con MedusaJS",
         description:
@@ -313,12 +416,12 @@ const secondaryModules = [
             <span
                 class="font-mono text-xs text-[var(--fg-secondary)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 self-start sm:self-auto"
             >
-                03 SISTEMAS PRINCIPALES + 02 MÓDULOS
+                04 SISTEMAS PRINCIPALES + 02 MÓDULOS
             </span>
         </div>
     </div>
 
-    <!-- Lista de los 3 Casos Principales -->
+    <!-- Lista de los 4 Casos Principales -->
     <div class="divide-y divide-[var(--border-strong)]">
         {
             mainProjects.map((project) => {
@@ -436,9 +539,10 @@ const secondaryModules = [
                                                     aria-selected="true"
                                                     class="proj-tab-btn px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border border-[var(--border-strong)] dark:border-[var(--accent-cyan)] bg-[var(--accent-cobalt)] text-white cursor-pointer transition-colors"
                                                 >
-                                                    {project.hasVideos
-                                                        ? "Demos en Video"
-                                                        : "Capturas Reales"}{" "}
+                                                    {project.shotsTabLabel ??
+                                                        (project.hasVideos
+                                                            ? "Demos en Video"
+                                                            : "Capturas Reales")}{" "}
                                                     [
                                                     {
                                                         project.resolvedShots
@@ -471,9 +575,10 @@ const secondaryModules = [
                                                     aria-selected="false"
                                                     class="proj-tab-btn px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
                                                 >
-                                                    {project.hasVideos
-                                                        ? "Demos en Video"
-                                                        : "Capturas"}{" "}
+                                                    {project.shotsTabLabel ??
+                                                        (project.hasVideos
+                                                            ? "Demos en Video"
+                                                            : "Capturas")}{" "}
                                                     [
                                                     {
                                                         project.resolvedShots
@@ -547,9 +652,10 @@ const secondaryModules = [
                                             data-switch-to-shots
                                             class="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-cobalt)] dark:text-[var(--accent-cyan)] hover:underline cursor-pointer"
                                         >
-                                            {project.hasVideos
-                                                ? "Ir a demos en video →"
-                                                : "Ir a capturas de pantalla →"}
+                                            {project.shotsSwitchLabel ??
+                                                (project.hasVideos
+                                                    ? "Ir a demos en video →"
+                                                    : "Ir a capturas de pantalla →")}
                                         </button>
                                     )}
                                 </div>
